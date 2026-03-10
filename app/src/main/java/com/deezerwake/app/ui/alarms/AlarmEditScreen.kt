@@ -1,6 +1,5 @@
 package com.deezerwake.app.ui.alarms
 
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.BorderStroke
@@ -66,14 +65,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
+
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.deezerwake.app.domain.model.Alarm
-import com.deezerwake.app.service.AlarmReceiver
 import com.deezerwake.app.ui.theme.CardBackground
 import com.deezerwake.app.ui.theme.DarkBackground
 import com.deezerwake.app.ui.theme.DarkOutline
@@ -127,6 +125,9 @@ fun AlarmEditScreen(
             viewModel.saveAlarm(updatedAlarm)
             onBack()
         },
+        onTestAlarm = { testAlarm ->
+            viewModel.testAlarm(testAlarm)
+        },
         onBack = onBack
     )
 }
@@ -140,10 +141,9 @@ private fun AlarmEditContent(
     favoritesTotal: Int?,
     isLoadingPlaylists: Boolean,
     onSave: (Alarm) -> Unit,
+    onTestAlarm: (Alarm) -> Unit,
     onBack: () -> Unit
 ) {
-    val context = LocalContext.current
-
     val timePickerState = rememberTimePickerState(
         initialHour = alarm.hour,
         initialMinute = alarm.minute,
@@ -489,10 +489,23 @@ private fun AlarmEditContent(
             // ── Section 7 : Tester ──
             OutlinedButton(
                 onClick = {
-                    val intent = Intent(context, AlarmReceiver::class.java).apply {
-                        putExtra("ALARM_ID", alarm.id)
-                    }
-                    context.sendBroadcast(intent)
+                    val testAlarm = Alarm(
+                        id = alarm.id,
+                        label = alarm.label,
+                        hour = timePickerState.hour,
+                        minute = timePickerState.minute,
+                        repeatDays = selectedDays.toList().sorted(),
+                        isEnabled = true,
+                        playlistId = playlistId,
+                        playlistType = playlistType,
+                        playlistName = playlistName,
+                        playlistCoverUrl = playlistCoverUrl,
+                        volumeLevel = volume.toInt(),
+                        snoozeMinutes = snoozeMinutes,
+                        playMode = playMode,
+                        playbackMode = playbackMode
+                    )
+                    onTestAlarm(testAlarm)
                 },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),

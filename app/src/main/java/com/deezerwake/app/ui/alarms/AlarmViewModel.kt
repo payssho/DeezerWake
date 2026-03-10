@@ -1,5 +1,6 @@
 package com.deezerwake.app.ui.alarms
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.deezerwake.app.data.remote.dto.TrackListDto
@@ -12,6 +13,7 @@ import com.deezerwake.app.domain.model.toEntity
 import com.deezerwake.app.domain.usecase.CancelAlarmUseCase
 import com.deezerwake.app.domain.usecase.ScheduleAlarmUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +28,8 @@ class AlarmViewModel @Inject constructor(
     private val alarmRepository: AlarmRepository,
     private val deezerRepository: DeezerRepository,
     private val scheduleAlarmUseCase: ScheduleAlarmUseCase,
-    private val cancelAlarmUseCase: CancelAlarmUseCase
+    private val cancelAlarmUseCase: CancelAlarmUseCase,
+    @ApplicationContext private val appContext: Context
 ) : ViewModel() {
 
     val alarms: StateFlow<List<Alarm>> = alarmRepository.getAllAlarms()
@@ -90,6 +93,26 @@ class AlarmViewModel @Inject constructor(
                     alarmRepository.updateAlarm(entity)
                 }
             }
+        }
+    }
+
+    fun testAlarm(alarm: Alarm) {
+        viewModelScope.launch {
+            val entity = alarm.toEntity()
+            val savedId = if (alarm.id == 0L) {
+                alarmRepository.insertAlarm(entity)
+            } else {
+                alarmRepository.updateAlarm(entity)
+                alarm.id
+            }
+
+            val serviceIntent = android.content.Intent(
+                appContext,
+                com.deezerwake.app.service.AlarmService::class.java
+            ).apply {
+                putExtra(com.deezerwake.app.service.AlarmService.EXTRA_ALARM_ID, savedId)
+            }
+            androidx.core.content.ContextCompat.startForegroundService(appContext, serviceIntent)
         }
     }
 

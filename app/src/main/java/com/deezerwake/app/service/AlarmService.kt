@@ -105,19 +105,23 @@ class AlarmService : Service() {
         acquireWakeLock()
         createNotificationChannels()
 
+        val initialNotification = buildRingingNotification(alarmId, null, null).build()
+        startForeground(NOTIFICATION_ID, initialNotification)
+        _isRinging.value = true
+
         serviceScope.launch {
             try {
                 val entity = alarmRepository.getAlarmById(alarmId)
                 if (entity == null) {
+                    Log.w(TAG, "Alarm $alarmId not found in database")
+                    _isRinging.value = false
                     stopSelf()
                     return@launch
                 }
                 val alarm = entity.toDomain()
                 currentAlarm = alarm
 
-                val notification = buildRingingNotification(alarmId, null, null).build()
-                startForeground(NOTIFICATION_ID, notification)
-                _isRinging.value = true
+                Log.d(TAG, "Alarm loaded: id=${alarm.id}, playMode=${alarm.playMode}, playbackMode=${alarm.playbackMode}, playlist=${alarm.playlistName}")
 
                 when (alarm.playMode) {
                     "DEEPLINK" -> handleDeepLinkMode(alarm)
@@ -126,6 +130,7 @@ class AlarmService : Service() {
 
             } catch (e: Exception) {
                 Log.e(TAG, "Error starting alarm", e)
+                _isRinging.value = false
                 stopSelf()
             }
         }
