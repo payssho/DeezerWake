@@ -13,7 +13,8 @@ data class Alarm(
     val playlistCoverUrl: String = "",
     val volumeLevel: Int = 80,
     val snoozeMinutes: Int = 10,
-    val playMode: String = "DEEPLINK"
+    val playMode: String = "INTERNAL",
+    val playbackMode: String = "SHUFFLE"
 ) {
     val timeFormatted: String
         get() = String.format("%02d:%02d", hour, minute)
@@ -24,4 +25,9 @@ data class Alarm(
             val dayNames = listOf("", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
             return repeatDays.sorted().joinToString(", ") { dayNames.getOrElse(it) { "" } }
         }
+
+    companion object {
+        const val PLAYBACK_LOOP = "LOOP_ONE"
+        const val PLAYBACK_SHUFFLE = "SHUFFLE"
+    }
 }

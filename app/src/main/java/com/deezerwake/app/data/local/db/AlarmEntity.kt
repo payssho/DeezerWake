@@ -17,5 +17,6 @@ data class AlarmEntity(
     val playlistCoverUrl: String = "",
     val volumeLevel: Int = 80,
     val snoozeMinutes: Int = 10,
-    val playMode: String = "DEEPLINK"
+    val playMode: String = "INTERNAL",
+    val playbackMode: String = "SHUFFLE"
 )

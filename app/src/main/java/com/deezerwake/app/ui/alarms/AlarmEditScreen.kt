@@ -156,6 +156,7 @@ private fun AlarmEditContent(
     var playlistName by remember { mutableStateOf(alarm.playlistName) }
     var playlistCoverUrl by remember { mutableStateOf(alarm.playlistCoverUrl) }
     var playMode by remember { mutableStateOf(alarm.playMode) }
+    var playbackMode by remember { mutableStateOf(alarm.playbackMode) }
     var volume by remember { mutableFloatStateOf(alarm.volumeLevel.toFloat()) }
     var snoozeMinutes by remember { mutableIntStateOf(alarm.snoozeMinutes) }
 
@@ -391,6 +392,46 @@ private fun AlarmEditContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
+            // ── Section 4b : Mode de lecture des morceaux ──
+            SectionTitle("Lecture des morceaux")
+            val playbackModes = listOf(
+                Alarm.PLAYBACK_LOOP to "Boucle (1 morceau)",
+                Alarm.PLAYBACK_SHUFFLE to "Aléatoire (enchaîne)"
+            )
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                playbackModes.forEachIndexed { index, (mode, label) ->
+                    SegmentedButton(
+                        selected = playbackMode == mode,
+                        onClick = { playbackMode = mode },
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = index,
+                            count = playbackModes.size
+                        ),
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = DeezerPurple,
+                            activeContentColor = Color.White,
+                            inactiveContainerColor = DarkSurfaceVariant,
+                            inactiveContentColor = DarkOutline,
+                            activeBorderColor = DeezerPurple,
+                            inactiveBorderColor = DarkOutline.copy(alpha = 0.3f)
+                        )
+                    ) {
+                        Text(text = label, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+            Text(
+                text = if (playbackMode == Alarm.PLAYBACK_LOOP)
+                    "Le même morceau joue en boucle jusqu'à l'arrêt"
+                else
+                    "Les morceaux s'enchaînent un par un",
+                style = MaterialTheme.typography.bodySmall,
+                color = DarkOutline,
+                modifier = Modifier.padding(top = 6.dp, start = 4.dp)
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
             // ── Section 5 : Volume ──
             SectionTitle("Volume du réveil")
             Row(
@@ -485,7 +526,8 @@ private fun AlarmEditContent(
                         playlistCoverUrl = playlistCoverUrl,
                         volumeLevel = volume.toInt(),
                         snoozeMinutes = snoozeMinutes,
-                        playMode = playMode
+                        playMode = playMode,
+                        playbackMode = playbackMode
                     )
                     onSave(updatedAlarm)
                 },

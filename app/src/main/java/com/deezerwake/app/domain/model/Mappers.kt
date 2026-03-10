@@ -29,7 +29,8 @@ fun AlarmEntity.toDomain(): Alarm {
         playlistCoverUrl = playlistCoverUrl,
         volumeLevel = volumeLevel,
         snoozeMinutes = snoozeMinutes,
-        playMode = playMode
+        playMode = playMode,
+        playbackMode = playbackMode
     )
 }
 
@@ -47,7 +48,8 @@ fun Alarm.toEntity(): AlarmEntity {
         playlistCoverUrl = playlistCoverUrl,
         volumeLevel = volumeLevel,
         snoozeMinutes = snoozeMinutes,
-        playMode = playMode
+        playMode = playMode,
+        playbackMode = playbackMode
     )
 }
 

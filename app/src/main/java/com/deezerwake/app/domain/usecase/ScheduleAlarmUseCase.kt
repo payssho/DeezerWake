@@ -9,6 +9,7 @@ import com.deezerwake.app.data.repository.AlarmRepository
 import com.deezerwake.app.domain.model.Alarm
 import com.deezerwake.app.domain.model.toEntity
 import com.deezerwake.app.service.AlarmReceiver
+import com.deezerwake.app.service.AlarmService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Calendar
 import javax.inject.Inject
@@ -30,22 +31,43 @@ class ScheduleAlarmUseCase @Inject constructor(
 
         val triggerTime = calculateNextTriggerTime(effectiveAlarm.hour, effectiveAlarm.minute, effectiveAlarm.repeatDays)
 
-        val intent = Intent(context, AlarmReceiver::class.java).apply {
-            putExtra("ALARM_ID", effectiveAlarm.id)
+        val alarmIntent = Intent(context, AlarmReceiver::class.java).apply {
+            putExtra(AlarmService.EXTRA_ALARM_ID, effectiveAlarm.id)
         }
 
-        val pendingIntent = PendingIntent.getBroadcast(
+        val alarmPendingIntent = PendingIntent.getBroadcast(
             context,
             effectiveAlarm.id.toInt(),
-            intent,
+            alarmIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         alarmManager.setExactAndAllowWhileIdle(
             AlarmManager.RTC_WAKEUP,
             triggerTime,
-            pendingIntent
+            alarmPendingIntent
         )
+
+        val warningTime = triggerTime - 5 * 60 * 1000L
+        if (warningTime > System.currentTimeMillis()) {
+            val warningIntent = Intent(context, AlarmReceiver::class.java).apply {
+                putExtra(AlarmService.EXTRA_ALARM_ID, effectiveAlarm.id)
+                putExtra(AlarmReceiver.EXTRA_IS_WARNING, true)
+            }
+
+            val warningPendingIntent = PendingIntent.getBroadcast(
+                context,
+                effectiveAlarm.id.toInt() + AlarmService.WARNING_REQUEST_CODE_OFFSET,
+                warningIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+
+            alarmManager.setExactAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP,
+                warningTime,
+                warningPendingIntent
+            )
+        }
 
         return true
     }
@@ -66,16 +88,13 @@ class ScheduleAlarmUseCase @Inject constructor(
             return target.timeInMillis
         }
 
-        // repeatDays uses 1=Monday..7=Sunday; Calendar uses 2=Monday..7=Saturday,1=Sunday
         val calendarDays = repeatDays.map { domainDayToCalendarDay(it) }.sorted()
         val todayCalDay = now.get(Calendar.DAY_OF_WEEK)
 
-        // Check if today is a repeat day and the time hasn't passed yet
         if (todayCalDay in calendarDays && target.after(now)) {
             return target.timeInMillis
         }
 
-        // Find next matching day
         val nextCalDay = calendarDays.firstOrNull { it > todayCalDay }
         val daysToAdd = if (nextCalDay != null) {
             nextCalDay - todayCalDay
@@ -87,7 +106,6 @@ class ScheduleAlarmUseCase @Inject constructor(
         return target.timeInMillis
     }
 
-    /** Converts domain day (1=Mon..7=Sun) to Calendar day (Calendar.MONDAY=2..Calendar.SUNDAY=1). */
     private fun domainDayToCalendarDay(domainDay: Int): Int {
         return if (domainDay == 7) Calendar.SUNDAY else domainDay + 1
     }

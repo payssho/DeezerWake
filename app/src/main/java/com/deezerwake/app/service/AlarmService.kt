@@ -58,8 +58,14 @@ class AlarmService : Service() {
     private var audioManager: AudioManager? = null
     private var audioFocusRequest: AudioFocusRequest? = null
     private var fadeJob: Job? = null
-    private var currentTracks: List<TrackDto> = emptyList()
     private var currentAlarm: Alarm? = null
+    private var currentTracks: List<TrackDto> = emptyList()
+    private var targetVolume: Float = 0.8f
+    private var hasFadedIn = false
+
+    private val lastTrackPrefs by lazy {
+        getSharedPreferences("last_tracks", Context.MODE_PRIVATE)
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -80,7 +86,7 @@ class AlarmService : Service() {
             }
             ACTION_SNOOZE -> {
                 _isRinging.value = false
-                val minutes = intent.getIntExtra(EXTRA_SNOOZE_MINUTES, currentAlarm?.snoozeMinutes ?: 10)
+                val minutes = intent.getIntExtra(EXTRA_SNOOZE_MINUTES, currentAlarm?.snoozeMinutes ?: 5)
                 currentAlarm?.let { scheduleSnooze(it, minutes) }
                 stopPlayback()
                 stopSelf()
@@ -95,7 +101,7 @@ class AlarmService : Service() {
         }
 
         acquireWakeLock()
-        createNotificationChannel()
+        createNotificationChannels()
 
         serviceScope.launch {
             try {
@@ -107,13 +113,12 @@ class AlarmService : Service() {
                 val alarm = entity.toDomain()
                 currentAlarm = alarm
 
-                val notification = buildNotification(alarmId).build()
+                val notification = buildRingingNotification(alarmId, null, null).build()
                 startForeground(NOTIFICATION_ID, notification)
                 _isRinging.value = true
 
                 when (alarm.playMode) {
                     "DEEPLINK" -> handleDeepLinkMode(alarm)
-                    "INTERNAL" -> startInternalPlayback(alarm)
                     else -> startInternalPlayback(alarm)
                 }
 
@@ -135,7 +140,6 @@ class AlarmService : Service() {
 
         if (!deezerInstalled) {
             startInternalPlayback(alarm)
-            recordHistory(alarm, trackTitle = "", trackArtist = "", wasDeepLink = false)
             return
         }
 
@@ -159,12 +163,10 @@ class AlarmService : Service() {
                 recordHistory(alarm, trackTitle = "", trackArtist = "", wasDeepLink = true)
             } else {
                 startInternalPlayback(alarm)
-                recordHistory(alarm, trackTitle = "", trackArtist = "", wasDeepLink = false)
             }
         } catch (e: Exception) {
             Log.e(TAG, "DeepLink failed, falling back to internal playback", e)
             startInternalPlayback(alarm)
-            recordHistory(alarm, trackTitle = "", trackArtist = "", wasDeepLink = false)
         }
     }
 
@@ -177,19 +179,31 @@ class AlarmService : Service() {
         }
 
         currentTracks = tracks
+        targetVolume = alarm.volumeLevel / 100f
+        hasFadedIn = false
         requestAudioFocus()
 
-        val targetVolume = alarm.volumeLevel / 100f
-        val track = pickRandomTrack(tracks)
-        broadcastTrackInfo(track)
-        playTrack(track.preview, targetVolume)
+        val track = pickNewTrack(alarm.id, tracks)
+        onTrackSelected(alarm, track)
 
-        recordHistory(
-            alarm,
-            trackTitle = track.title,
-            trackArtist = track.artist?.name ?: "",
-            wasDeepLink = false
-        )
+        when (alarm.playbackMode) {
+            Alarm.PLAYBACK_LOOP -> playTrackLooping(track.preview)
+            else -> playTrackOnce(track.preview)
+        }
+    }
+
+    private fun onTrackSelected(alarm: Alarm, track: TrackDto) {
+        broadcastTrackInfo(track)
+        updateRingingNotification(track.title, track.artist?.name ?: "")
+
+        serviceScope.launch {
+            recordHistory(
+                alarm,
+                trackTitle = track.title,
+                trackArtist = track.artist?.name ?: "",
+                wasDeepLink = false
+            )
+        }
     }
 
     private suspend fun fetchTracks(alarm: Alarm): List<TrackDto> {
@@ -208,8 +222,16 @@ class AlarmService : Service() {
         }
     }
 
-    private fun pickRandomTrack(tracks: List<TrackDto>): TrackDto {
-        return tracks.random()
+    private fun pickNewTrack(alarmId: Long, tracks: List<TrackDto>): TrackDto {
+        val lastTrackId = lastTrackPrefs.getLong("alarm_$alarmId", -1L)
+        val candidates = if (tracks.size > 1) {
+            tracks.filter { it.id != lastTrackId }
+        } else {
+            tracks
+        }
+        val chosen = candidates.random()
+        lastTrackPrefs.edit().putLong("alarm_$alarmId", chosen.id).apply()
+        return chosen
     }
 
     private fun broadcastTrackInfo(track: TrackDto) {
@@ -220,9 +242,11 @@ class AlarmService : Service() {
         )
     }
 
-    private fun playTrack(previewUrl: String?, targetVolume: Float) {
+    // ── Mode LOOP : 1 morceau en boucle infinie ──
+
+    private fun playTrackLooping(previewUrl: String?) {
         if (previewUrl.isNullOrBlank()) {
-            playNextTrack(targetVolume)
+            stopSelf()
             return
         }
 
@@ -230,45 +254,84 @@ class AlarmService : Service() {
 
         try {
             mediaPlayer = MediaPlayer().apply {
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ALARM)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .build()
-                )
+                setAudioAttributes(alarmAudioAttributes())
                 setDataSource(previewUrl)
+                isLooping = true
                 setVolume(0f, 0f)
                 setOnPreparedListener { mp ->
                     mp.start()
-                    fadeInVolume(mp, targetVolume)
-                }
-                setOnCompletionListener {
-                    playNextTrack(targetVolume)
+                    fadeInVolume(mp)
                 }
                 setOnErrorListener { _, what, extra ->
                     Log.e(TAG, "MediaPlayer error: what=$what extra=$extra")
-                    playNextTrack(targetVolume)
                     true
                 }
                 prepareAsync()
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error creating MediaPlayer", e)
-            playNextTrack(targetVolume)
         }
     }
 
-    private fun playNextTrack(targetVolume: Float) {
+    // ── Mode SHUFFLE : morceaux différents à la suite ──
+
+    private fun playTrackOnce(previewUrl: String?) {
+        if (previewUrl.isNullOrBlank()) {
+            playNextShuffleTrack()
+            return
+        }
+
+        stopMediaPlayer()
+
+        try {
+            mediaPlayer = MediaPlayer().apply {
+                setAudioAttributes(alarmAudioAttributes())
+                setDataSource(previewUrl)
+                isLooping = false
+                setVolume(if (hasFadedIn) targetVolume else 0f, if (hasFadedIn) targetVolume else 0f)
+                setOnPreparedListener { mp ->
+                    mp.start()
+                    if (!hasFadedIn) {
+                        fadeInVolume(mp)
+                        hasFadedIn = true
+                    }
+                }
+                setOnCompletionListener {
+                    playNextShuffleTrack()
+                }
+                setOnErrorListener { _, what, extra ->
+                    Log.e(TAG, "MediaPlayer error: what=$what extra=$extra")
+                    playNextShuffleTrack()
+                    true
+                }
+                prepareAsync()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error creating MediaPlayer", e)
+            playNextShuffleTrack()
+        }
+    }
+
+    private fun playNextShuffleTrack() {
+        val alarm = currentAlarm ?: return
         if (currentTracks.isEmpty()) return
+
         serviceScope.launch {
-            delay(500)
-            val track = pickRandomTrack(currentTracks)
-            broadcastTrackInfo(track)
-            playTrack(track.preview, targetVolume)
+            delay(300)
+            val track = currentTracks.random()
+            onTrackSelected(alarm, track)
+            playTrackOnce(track.preview)
         }
     }
 
-    private fun fadeInVolume(mediaPlayer: MediaPlayer, targetVolume: Float, durationMs: Long = 30_000L) {
+    // ── Audio ──
+
+    private fun alarmAudioAttributes() = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_ALARM)
+        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+        .build()
+
+    private fun fadeInVolume(mediaPlayer: MediaPlayer, durationMs: Long = 10_000L) {
         fadeJob?.cancel()
         fadeJob = serviceScope.launch {
             val steps = (durationMs / FADE_STEP_INTERVAL_MS).toInt()
@@ -287,44 +350,30 @@ class AlarmService : Service() {
             try {
                 mediaPlayer.setVolume(targetVolume, targetVolume)
             } catch (_: IllegalStateException) {}
+
+            hasFadedIn = true
         }
     }
 
     private fun requestAudioFocus() {
         val am = audioManager ?: return
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val attrs = AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ALARM)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                .build()
+        val attrs = alarmAudioAttributes()
 
-            audioFocusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-                .setAudioAttributes(attrs)
-                .setOnAudioFocusChangeListener { }
-                .build()
+        audioFocusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(attrs)
+            .setOnAudioFocusChangeListener { }
+            .build()
 
-            am.requestAudioFocus(audioFocusRequest!!)
-        } else {
-            @Suppress("DEPRECATION")
-            am.requestAudioFocus(
-                { },
-                AudioManager.STREAM_ALARM,
-                AudioManager.AUDIOFOCUS_GAIN
-            )
-        }
+        am.requestAudioFocus(audioFocusRequest!!)
     }
 
     private fun abandonAudioFocus() {
         val am = audioManager ?: return
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            audioFocusRequest?.let { am.abandonAudioFocusRequest(it) }
-        } else {
-            @Suppress("DEPRECATION")
-            am.abandonAudioFocus { }
-        }
+        audioFocusRequest?.let { am.abandonAudioFocusRequest(it) }
     }
+
+    // ── WakeLock ──
 
     private fun acquireWakeLock() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -338,29 +387,43 @@ class AlarmService : Service() {
 
     private fun releaseWakeLock() {
         try {
-            wakeLock?.let {
-                if (it.isHeld) it.release()
-            }
+            wakeLock?.let { if (it.isHeld) it.release() }
         } catch (_: Exception) {}
         wakeLock = null
     }
 
-    private fun createNotificationChannel() {
+    // ── Notifications ──
+
+    private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
+            val manager = getSystemService(NotificationManager::class.java)
+
+            val alarmChannel = NotificationChannel(
+                CHANNEL_ID_ALARM,
                 "Réveil DeezerWake",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Notifications du réveil DeezerWake"
+                description = "Notifications du réveil"
                 setSound(null, null)
             }
-            val manager = getSystemService(NotificationManager::class.java)
-            manager.createNotificationChannel(channel)
+            manager.createNotificationChannel(alarmChannel)
+
+            val warningChannel = NotificationChannel(
+                CHANNEL_ID_WARNING,
+                "Rappel de réveil",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = "Notification 5 min avant le réveil"
+            }
+            manager.createNotificationChannel(warningChannel)
         }
     }
 
-    private fun buildNotification(alarmId: Long): NotificationCompat.Builder {
+    private fun buildRingingNotification(
+        alarmId: Long,
+        trackTitle: String?,
+        trackArtist: String?
+    ): NotificationCompat.Builder {
         val fullScreenIntent = Intent(this, AlarmRingingActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra(EXTRA_ALARM_ID, alarmId)
@@ -380,25 +443,46 @@ class AlarmService : Service() {
 
         val snoozeIntent = Intent(this, AlarmService::class.java).apply {
             action = ACTION_SNOOZE
-            putExtra(EXTRA_SNOOZE_MINUTES, currentAlarm?.snoozeMinutes ?: 10)
+            putExtra(EXTRA_SNOOZE_MINUTES, currentAlarm?.snoozeMinutes ?: 5)
         }
         val snoozePendingIntent = PendingIntent.getService(
             this, 1, snoozeIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        val contentText = if (!trackTitle.isNullOrBlank()) {
+            val artist = if (!trackArtist.isNullOrBlank()) " — $trackArtist" else ""
+            "$trackTitle$artist"
+        } else {
+            "Réveil en cours..."
+        }
+
+        return NotificationCompat.Builder(this, CHANNEL_ID_ALARM)
             .setContentTitle("DeezerWake")
-            .setContentText("Réveil en cours")
+            .setContentText(contentText)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .setFullScreenIntent(fullScreenPendingIntent, true)
-            .addAction(0, "Arrêter", stopPendingIntent)
-            .addAction(0, "Snooze", snoozePendingIntent)
+            .addAction(R.drawable.ic_launcher_foreground, "Arrêter", stopPendingIntent)
+            .addAction(R.drawable.ic_launcher_foreground, "Répéter ${currentAlarm?.snoozeMinutes ?: 5} min", snoozePendingIntent)
     }
+
+    private fun updateRingingNotification(trackTitle: String, trackArtist: String) {
+        val alarm = currentAlarm ?: return
+        val notification = buildRingingNotification(alarm.id, trackTitle, trackArtist).build()
+        try {
+            val manager = getSystemService(NotificationManager::class.java)
+            manager.notify(NOTIFICATION_ID, notification)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to update notification", e)
+        }
+    }
+
+    // ── History ──
 
     private suspend fun recordHistory(
         alarm: Alarm,
@@ -422,6 +506,8 @@ class AlarmService : Service() {
             Log.e(TAG, "Failed to record alarm history", e)
         }
     }
+
+    // ── Snooze ──
 
     private fun scheduleSnooze(alarm: Alarm, minutes: Int) {
         val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -448,6 +534,8 @@ class AlarmService : Service() {
             Log.e(TAG, "Cannot schedule snooze alarm", e)
         }
     }
+
+    // ── Cleanup ──
 
     private fun stopPlayback() {
         fadeJob?.cancel()
@@ -481,9 +569,12 @@ class AlarmService : Service() {
         const val ACTION_SNOOZE = "com.deezerwake.app.ACTION_SNOOZE"
         const val EXTRA_ALARM_ID = "ALARM_ID"
         const val EXTRA_SNOOZE_MINUTES = "SNOOZE_MINUTES"
-        const val CHANNEL_ID = "alarm_channel"
+        const val CHANNEL_ID_ALARM = "alarm_channel"
+        const val CHANNEL_ID_WARNING = "warning_channel"
         private const val NOTIFICATION_ID = 1001
+        const val NOTIFICATION_ID_WARNING = 1002
         private const val SNOOZE_REQUEST_CODE_OFFSET = 10_000
+        const val WARNING_REQUEST_CODE_OFFSET = 20_000
         private const val FADE_STEP_INTERVAL_MS = 100L
         private const val DEEZER_PACKAGE = "deezer.android.app"
 
