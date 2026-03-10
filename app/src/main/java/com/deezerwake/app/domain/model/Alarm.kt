@@ -14,7 +14,7 @@ data class Alarm(
     val volumeLevel: Int = 80,
     val snoozeMinutes: Int = 10,
     val playMode: String = "INTERNAL",
-    val playbackMode: String = "SHUFFLE"
+    val playbackMode: String = PLAYBACK_LOOP
 ) {
     val timeFormatted: String
         get() = String.format("%02d:%02d", hour, minute)

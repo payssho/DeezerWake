@@ -128,7 +128,7 @@ class AlarmViewModel @Inject constructor(
             volumeLevel = 80,
             snoozeMinutes = 5,
             playMode = "INTERNAL",
-            playbackMode = Alarm.PLAYBACK_SHUFFLE
+            playbackMode = Alarm.PLAYBACK_LOOP
         )
     }
 

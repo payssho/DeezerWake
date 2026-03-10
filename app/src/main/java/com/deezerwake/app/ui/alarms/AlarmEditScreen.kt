@@ -1,13 +1,12 @@
 package com.deezerwake.app.ui.alarms
 
+import android.widget.NumberPicker
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,18 +39,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TimePicker
-import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,9 +58,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
@@ -132,7 +125,7 @@ fun AlarmEditScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AlarmEditContent(
     alarm: Alarm,
@@ -144,19 +137,13 @@ private fun AlarmEditContent(
     onTestAlarm: (Alarm) -> Unit,
     onBack: () -> Unit
 ) {
-    val timePickerState = rememberTimePickerState(
-        initialHour = alarm.hour,
-        initialMinute = alarm.minute,
-        is24Hour = true
-    )
-
+    var selectedHour by remember { mutableIntStateOf(alarm.hour) }
+    var selectedMinute by remember { mutableIntStateOf(alarm.minute) }
     var selectedDays by remember { mutableStateOf(alarm.repeatDays.toSet()) }
     var playlistId by remember { mutableStateOf(alarm.playlistId) }
     var playlistType by remember { mutableStateOf(alarm.playlistType) }
     var playlistName by remember { mutableStateOf(alarm.playlistName) }
     var playlistCoverUrl by remember { mutableStateOf(alarm.playlistCoverUrl) }
-    var playMode by remember { mutableStateOf(alarm.playMode) }
-    var playbackMode by remember { mutableStateOf(alarm.playbackMode) }
     var volume by remember { mutableFloatStateOf(alarm.volumeLevel.toFloat()) }
     var snoozeMinutes by remember { mutableIntStateOf(alarm.snoozeMinutes) }
 
@@ -229,27 +216,14 @@ private fun AlarmEditContent(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .padding(vertical = 16.dp, horizontal = 24.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    TimePicker(
-                        state = timePickerState,
-                        colors = TimePickerDefaults.colors(
-                            clockDialColor = DarkSurfaceVariant,
-                            clockDialSelectedContentColor = Color.White,
-                            clockDialUnselectedContentColor = DarkOutline,
-                            selectorColor = DeezerPurple,
-                            containerColor = CardBackground,
-                            periodSelectorBorderColor = DeezerPurple,
-                            periodSelectorSelectedContainerColor = DeezerPurple,
-                            periodSelectorUnselectedContainerColor = Color.Transparent,
-                            periodSelectorSelectedContentColor = Color.White,
-                            periodSelectorUnselectedContentColor = DarkOutline,
-                            timeSelectorSelectedContainerColor = DeezerPurple.copy(alpha = 0.25f),
-                            timeSelectorUnselectedContainerColor = DarkSurfaceVariant,
-                            timeSelectorSelectedContentColor = Color.White,
-                            timeSelectorUnselectedContentColor = DarkOutline
-                        )
+                    NumericTimePicker(
+                        hour = selectedHour,
+                        minute = selectedMinute,
+                        onHourChanged = { selectedHour = it },
+                        onMinuteChanged = { selectedMinute = it }
                     )
                 }
             }
@@ -262,9 +236,9 @@ private fun AlarmEditContent(
                 1 to "Lun", 2 to "Mar", 3 to "Mer", 4 to "Jeu",
                 5 to "Ven", 6 to "Sam", 7 to "Dim"
             )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 dayLabels.forEach { (dayNum, label) ->
                     FilterChip(
@@ -364,71 +338,7 @@ private fun AlarmEditContent(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // ── Section 4 : Mode de lecture ──
-            SectionTitle("Mode de lecture")
-            val playModes = listOf("DEEPLINK" to "Deezer (deep link)", "INTERNAL" to "Lecture interne (preview 30s)")
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                playModes.forEachIndexed { index, (mode, label) ->
-                    SegmentedButton(
-                        selected = playMode == mode,
-                        onClick = { playMode = mode },
-                        shape = SegmentedButtonDefaults.itemShape(
-                            index = index,
-                            count = playModes.size
-                        ),
-                        colors = SegmentedButtonDefaults.colors(
-                            activeContainerColor = DeezerPurple,
-                            activeContentColor = Color.White,
-                            inactiveContainerColor = DarkSurfaceVariant,
-                            inactiveContentColor = DarkOutline,
-                            activeBorderColor = DeezerPurple,
-                            inactiveBorderColor = DarkOutline.copy(alpha = 0.3f)
-                        )
-                    ) {
-                        Text(text = label, style = MaterialTheme.typography.labelMedium)
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // ── Section 4b : Mode de lecture des morceaux ──
-            SectionTitle("Lecture des morceaux")
-            val playbackModes = listOf(
-                Alarm.PLAYBACK_LOOP to "Boucle (1 morceau)",
-                Alarm.PLAYBACK_SHUFFLE to "Aléatoire (enchaîne)"
-            )
-            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                playbackModes.forEachIndexed { index, (mode, label) ->
-                    SegmentedButton(
-                        selected = playbackMode == mode,
-                        onClick = { playbackMode = mode },
-                        shape = SegmentedButtonDefaults.itemShape(
-                            index = index,
-                            count = playbackModes.size
-                        ),
-                        colors = SegmentedButtonDefaults.colors(
-                            activeContainerColor = DeezerPurple,
-                            activeContentColor = Color.White,
-                            inactiveContainerColor = DarkSurfaceVariant,
-                            inactiveContentColor = DarkOutline,
-                            activeBorderColor = DeezerPurple,
-                            inactiveBorderColor = DarkOutline.copy(alpha = 0.3f)
-                        )
-                    ) {
-                        Text(text = label, style = MaterialTheme.typography.labelMedium)
-                    }
-                }
-            }
-            Text(
-                text = if (playbackMode == Alarm.PLAYBACK_LOOP)
-                    "Le même morceau joue en boucle jusqu'à l'arrêt"
-                else
-                    "Les morceaux s'enchaînent un par un",
-                style = MaterialTheme.typography.bodySmall,
-                color = DarkOutline,
-                modifier = Modifier.padding(top = 6.dp, start = 4.dp)
-            )
+            val hasSource = playlistType == "FAVORITES" || playlistId != null
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -489,11 +399,12 @@ private fun AlarmEditContent(
             // ── Section 7 : Tester ──
             OutlinedButton(
                 onClick = {
+                    if (!hasSource) return@OutlinedButton
                     val testAlarm = Alarm(
                         id = alarm.id,
                         label = alarm.label,
-                        hour = timePickerState.hour,
-                        minute = timePickerState.minute,
+                        hour = selectedHour,
+                        minute = selectedMinute,
                         repeatDays = selectedDays.toList().sorted(),
                         isEnabled = true,
                         playlistId = playlistId,
@@ -502,8 +413,8 @@ private fun AlarmEditContent(
                         playlistCoverUrl = playlistCoverUrl,
                         volumeLevel = volume.toInt(),
                         snoozeMinutes = snoozeMinutes,
-                        playMode = playMode,
-                        playbackMode = playbackMode
+                        playMode = alarm.playMode,
+                        playbackMode = alarm.playbackMode
                     )
                     onTestAlarm(testAlarm)
                 },
@@ -512,7 +423,8 @@ private fun AlarmEditContent(
                 colors = ButtonDefaults.outlinedButtonColors(
                     contentColor = DeezerPurple
                 ),
-                border = BorderStroke(1.dp, DeezerPurple)
+                border = BorderStroke(1.dp, DeezerPurple),
+                enabled = hasSource
             ) {
                 Text(
                     text = "Tester ce réveil",
@@ -526,11 +438,12 @@ private fun AlarmEditContent(
             // ── Section 8 : Enregistrer ──
             Button(
                 onClick = {
+                    if (!hasSource) return@Button
                     val updatedAlarm = Alarm(
                         id = alarm.id,
                         label = alarm.label,
-                        hour = timePickerState.hour,
-                        minute = timePickerState.minute,
+                        hour = selectedHour,
+                        minute = selectedMinute,
                         repeatDays = selectedDays.toList().sorted(),
                         isEnabled = true,
                         playlistId = playlistId,
@@ -539,8 +452,8 @@ private fun AlarmEditContent(
                         playlistCoverUrl = playlistCoverUrl,
                         volumeLevel = volume.toInt(),
                         snoozeMinutes = snoozeMinutes,
-                        playMode = playMode,
-                        playbackMode = playbackMode
+                        playMode = alarm.playMode,
+                        playbackMode = alarm.playbackMode
                     )
                     onSave(updatedAlarm)
                 },
@@ -551,7 +464,8 @@ private fun AlarmEditContent(
                 colors = ButtonDefaults.buttonColors(
                     containerColor = DeezerPurple,
                     contentColor = Color.White
-                )
+                ),
+                enabled = hasSource
             ) {
                 Text(
                     text = "Enregistrer",
@@ -574,6 +488,65 @@ private fun SectionTitle(title: String) {
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = 10.dp)
     )
+}
+
+@Composable
+private fun NumericTimePicker(
+    hour: Int,
+    minute: Int,
+    onHourChanged: (Int) -> Unit,
+    onMinuteChanged: (Int) -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        AndroidView(
+            factory = { context ->
+                NumberPicker(context).apply {
+                    minValue = 0
+                    maxValue = 23
+                    wrapSelectorWheel = true
+                    value = hour.coerceIn(0, 23)
+                    setOnValueChangedListener { _, _, newVal ->
+                        onHourChanged(newVal)
+                    }
+                }
+            },
+            update = { picker ->
+                if (picker.value != hour) {
+                    picker.value = hour.coerceIn(0, 23)
+                }
+            }
+        )
+
+        Text(
+            text = ":",
+            style = MaterialTheme.typography.headlineMedium,
+            color = Color.White,
+            modifier = Modifier.padding(horizontal = 8.dp)
+        )
+
+        AndroidView(
+            factory = { context ->
+                NumberPicker(context).apply {
+                    minValue = 0
+                    maxValue = 59
+                    wrapSelectorWheel = true
+                    value = minute.coerceIn(0, 59)
+                    setFormatter { String.format("%02d", it) }
+                    setOnValueChangedListener { _, _, newVal ->
+                        onMinuteChanged(newVal)
+                    }
+                }
+            },
+            update = { picker ->
+                if (picker.value != minute) {
+                    picker.value = minute.coerceIn(0, 59)
+                }
+            }
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

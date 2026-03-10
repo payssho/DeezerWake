@@ -266,6 +266,9 @@ class AlarmService : Service() {
                 isLooping = true
                 setVolume(0f, 0f)
                 setOnPreparedListener { mp ->
+                    try {
+                        mp.seekTo(0)
+                    } catch (_: Exception) {}
                     mp.start()
                     fadeInVolume(mp)
                 }
@@ -297,6 +300,9 @@ class AlarmService : Service() {
                 isLooping = false
                 setVolume(if (hasFadedIn) targetVolume else 0f, if (hasFadedIn) targetVolume else 0f)
                 setOnPreparedListener { mp ->
+                    try {
+                        mp.seekTo(0)
+                    } catch (_: Exception) {}
                     mp.start()
                     if (!hasFadedIn) {
                         fadeInVolume(mp)
