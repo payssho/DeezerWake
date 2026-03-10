@@ -16,6 +16,7 @@ import javax.inject.Inject
 
 data class RingingUiState(
     val alarmId: Long = 0L,
+    val label: String = "",
     val playlistName: String = "",
     val currentTrackTitle: String = "",
     val currentTrackArtist: String = "",
@@ -59,6 +60,7 @@ class RingingViewModel @Inject constructor(
             _uiState.update { state ->
                 state.copy(
                     alarmId = entity.id,
+                    label = entity.label,
                     playlistName = entity.playlistName,
                     snoozeMinutes = entity.snoozeMinutes
                 )

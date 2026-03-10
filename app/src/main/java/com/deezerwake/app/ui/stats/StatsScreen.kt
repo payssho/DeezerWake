@@ -39,16 +39,6 @@ import com.deezerwake.app.ui.theme.CardBackground
 import com.deezerwake.app.ui.theme.DarkBackground
 import com.deezerwake.app.ui.theme.DarkOutline
 import com.deezerwake.app.ui.theme.DeezerPurple
-import com.patrykandpatrick.vico.compose.axis.horizontal.rememberBottomAxis
-import com.patrykandpatrick.vico.compose.axis.vertical.rememberStartAxis
-import com.patrykandpatrick.vico.compose.chart.Chart
-import com.patrykandpatrick.vico.compose.chart.column.columnChart
-import com.patrykandpatrick.vico.compose.component.lineComponent
-import com.patrykandpatrick.vico.core.axis.AxisPosition
-import com.patrykandpatrick.vico.core.axis.formatter.AxisValueFormatter
-import com.patrykandpatrick.vico.core.component.shape.Shapes
-import com.patrykandpatrick.vico.core.entry.ChartEntryModelProducer
-import com.patrykandpatrick.vico.core.entry.entryOf
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -92,7 +82,6 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel()) {
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 item { StatsCardsRow(uiState) }
-                item { AlarmsPerDayChart(uiState.alarmsPerDay) }
                 item { HistorySectionHeader() }
 
                 if (uiState.alarmHistory.isEmpty()) {
@@ -175,74 +164,6 @@ private fun StatCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-        }
-    }
-}
-
-@Composable
-private fun AlarmsPerDayChart(alarmsPerDay: Map<String, Int>) {
-    val dayLabels = listOf("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
-    val values = dayLabels.map { alarmsPerDay[it] ?: 0 }
-    val hasData = values.any { it > 0 }
-
-    Column {
-        Text(
-            text = "Réveils par jour",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = Color.White,
-            modifier = Modifier.padding(start = 4.dp, bottom = 12.dp)
-        )
-
-        Card(
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = CardBackground),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-        ) {
-            if (hasData) {
-                val entries = remember(alarmsPerDay) {
-                    values.mapIndexed { index, value -> entryOf(index.toFloat(), value.toFloat()) }
-                }
-                val modelProducer = remember(entries) {
-                    ChartEntryModelProducer(entries)
-                }
-
-                val bottomAxisFormatter = AxisValueFormatter<AxisPosition.Horizontal.Bottom> { x, _ ->
-                    dayLabels.getOrElse(x.toInt()) { "" }
-                }
-
-                Chart(
-                    chart = columnChart(
-                        columns = listOf(
-                            lineComponent(
-                                color = DeezerPurple,
-                                thickness = 16.dp,
-                                shape = Shapes.roundedCornerShape(topLeftPercent = 25, topRightPercent = 25)
-                            )
-                        )
-                    ),
-                    chartModelProducer = modelProducer,
-                    startAxis = rememberStartAxis(),
-                    bottomAxis = rememberBottomAxis(valueFormatter = bottomAxisFormatter),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(220.dp)
-                        .padding(16.dp),
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(180.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "Aucune donnée disponible",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = DarkOutline
-                    )
-                }
-            }
         }
     }
 }

@@ -192,11 +192,7 @@ class AlarmService : Service() {
 
         val track = pickNewTrack(alarm.id, tracks)
         onTrackSelected(alarm, track)
-
-        when (alarm.playbackMode) {
-            Alarm.PLAYBACK_LOOP -> playTrackLooping(track.preview)
-            else -> playTrackOnce(track.preview)
-        }
+        playTrackOnce(track.preview)
     }
 
     private fun onTrackSelected(alarm: Alarm, track: TrackDto) {

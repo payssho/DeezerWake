@@ -78,6 +78,16 @@ class AlarmViewModel @Inject constructor(
         }
     }
 
+    fun deleteAlarms(ids: List<Long>) {
+        viewModelScope.launch {
+            ids.forEach { id ->
+                val entity = alarmRepository.getAlarmById(id) ?: return@forEach
+                cancelAlarmUseCase(id)
+                alarmRepository.deleteAlarm(entity)
+            }
+        }
+    }
+
     fun saveAlarm(alarm: Alarm) {
         viewModelScope.launch {
             if (alarm.id != 0L) {
@@ -128,7 +138,7 @@ class AlarmViewModel @Inject constructor(
             volumeLevel = 80,
             snoozeMinutes = 5,
             playMode = "INTERNAL",
-            playbackMode = Alarm.PLAYBACK_LOOP
+            playbackMode = Alarm.PLAYBACK_SHUFFLE
         )
     }
 

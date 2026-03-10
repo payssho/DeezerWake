@@ -38,10 +38,12 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -144,6 +146,7 @@ private fun AlarmEditContent(
     var playlistType by remember { mutableStateOf(alarm.playlistType) }
     var playlistName by remember { mutableStateOf(alarm.playlistName) }
     var playlistCoverUrl by remember { mutableStateOf(alarm.playlistCoverUrl) }
+    var label by remember { mutableStateOf(alarm.label) }
     var volume by remember { mutableFloatStateOf(alarm.volumeLevel.toFloat()) }
     var snoozeMinutes by remember { mutableIntStateOf(alarm.snoozeMinutes) }
 
@@ -205,6 +208,28 @@ private fun AlarmEditContent(
                 .padding(horizontal = 16.dp)
         ) {
             Spacer(modifier = Modifier.height(8.dp))
+
+            // ── Section 0 : Nom du réveil ──
+            SectionTitle("Nom du réveil")
+            OutlinedTextField(
+                value = label,
+                onValueChange = { label = it },
+                modifier = Modifier
+                    .fillMaxWidth(),
+                singleLine = true,
+                placeholder = { Text("Ex: Réveil boulot, Week-end...") },
+                colors = TextFieldDefaults.outlinedTextFieldColors(
+                    focusedBorderColor = DeezerPurple,
+                    unfocusedBorderColor = DarkOutline.copy(alpha = 0.5f),
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    cursorColor = DeezerPurple,
+                    focusedPlaceholderColor = DarkOutline,
+                    unfocusedPlaceholderColor = DarkOutline
+                )
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             // ── Section 1 : Heure ──
             SectionTitle("Heure")

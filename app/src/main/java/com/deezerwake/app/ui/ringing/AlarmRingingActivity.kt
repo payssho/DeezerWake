@@ -201,6 +201,18 @@ private fun RingingScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
+                    if (state.label.isNotEmpty()) {
+                        Text(
+                            text = state.label,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White.copy(alpha = 0.9f),
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
+
                     if (state.playlistName.isNotEmpty()) {
                         Text(
                             text = state.playlistName,

@@ -6,8 +6,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,8 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -55,6 +54,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -75,6 +75,8 @@ fun AlarmListScreen(
 ) {
     val alarms by viewModel.alarms.collectAsStateWithLifecycle()
     var alarmToDelete by remember { mutableStateOf<Alarm?>(null) }
+    var selectedIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
+    val selectionMode = selectedIds.isNotEmpty()
 
     if (alarmToDelete != null) {
         DeleteAlarmDialog(
@@ -90,11 +92,37 @@ fun AlarmListScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text = "Mes réveils",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White
-                    )
+                    if (selectionMode) {
+                        Text(
+                            text = "${selectedIds.size} sélectionné(s)",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = Color.White
+                        )
+                    } else {
+                        Text(
+                            text = "Mes réveils",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = Color.White
+                        )
+                    }
+                },
+                actions = {
+                    if (selectionMode) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Supprimer la sélection",
+                            tint = Color(0xFFFF5252),
+                            modifier = Modifier
+                                .padding(end = 16.dp)
+                                .size(24.dp)
+                                .combinedClickable(
+                                    onClick = {
+                                        viewModel.deleteAlarms(selectedIds.toList())
+                                        selectedIds = emptySet()
+                                    }
+                                )
+                        )
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = DarkBackground
@@ -102,15 +130,17 @@ fun AlarmListScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                onClick = { onEditAlarm(null) },
-                containerColor = DeezerPurple,
-                contentColor = Color.White
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Créer un réveil"
-                )
+            if (!selectionMode) {
+                FloatingActionButton(
+                    onClick = { onEditAlarm(null) },
+                    containerColor = DeezerPurple,
+                    contentColor = Color.White
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Créer un réveil"
+                    )
+                }
             }
         },
         containerColor = DarkBackground
@@ -148,10 +178,24 @@ fun AlarmListScreen(
                     ) {
                         SwipeableAlarmCard(
                             alarm = alarm,
+                            isSelected = alarm.id in selectedIds,
                             onToggle = { enabled ->
                                 viewModel.toggleAlarm(alarm.id, enabled)
                             },
-                            onClick = { onEditAlarm(alarm.id) },
+                            onClick = {
+                                if (selectionMode) {
+                                    selectedIds = if (alarm.id in selectedIds) {
+                                        selectedIds - alarm.id
+                                    } else {
+                                        selectedIds + alarm.id
+                                    }
+                                } else {
+                                    onEditAlarm(alarm.id)
+                                }
+                            },
+                            onLongClick = {
+                                selectedIds = selectedIds + alarm.id
+                            },
                             onDelete = { alarmToDelete = alarm }
                         )
                     }
@@ -191,12 +235,14 @@ private fun EmptyAlarmsContent(modifier: Modifier = Modifier) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 private fun SwipeableAlarmCard(
     alarm: Alarm,
+    isSelected: Boolean,
     onToggle: (Boolean) -> Unit,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     onDelete: () -> Unit
 ) {
     val dismissState = rememberSwipeToDismissBoxState(
@@ -242,8 +288,10 @@ private fun SwipeableAlarmCard(
     ) {
         AlarmCard(
             alarm = alarm,
+            isSelected = isSelected,
             onToggle = onToggle,
-            onClick = onClick
+            onClick = onClick,
+            onLongClick = onLongClick
         )
     }
 }
@@ -252,15 +300,24 @@ private fun SwipeableAlarmCard(
 private fun AlarmCard(
     alarm: Alarm,
     onToggle: (Boolean) -> Unit,
-    onClick: () -> Unit
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit
 ) {
+    val borderColor = if (isSelected) DeezerPurple else Color.Transparent
+    val backgroundColor = if (isSelected) CardBackground.copy(alpha = 0.9f) else CardBackground
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick
+            ),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = CardBackground),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        colors = CardDefaults.cardColors(containerColor = backgroundColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        border = BorderStroke(1.dp, borderColor)
     ) {
         Row(
             modifier = Modifier
@@ -297,6 +354,15 @@ private fun AlarmCard(
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
+                if (alarm.label.isNotBlank()) {
+                    Text(
+                        text = alarm.label,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                }
                 Text(
                     text = alarm.timeFormatted,
                     style = MaterialTheme.typography.headlineLarge,
