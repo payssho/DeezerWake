@@ -3,6 +3,7 @@ package com.deezerwake.app.ui.ringing
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.deezerwake.app.data.repository.AlarmRepository
+import com.deezerwake.app.service.AlarmService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,7 +21,8 @@ data class RingingUiState(
     val currentTrackArtist: String = "",
     val currentTrackCoverUrl: String? = null,
     val currentTime: String = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")),
-    val snoozeMinutes: Int = 10
+    val snoozeMinutes: Int = 10,
+    val isRinging: Boolean = true
 )
 
 @HiltViewModel
@@ -30,6 +32,26 @@ class RingingViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(RingingUiState())
     val uiState: StateFlow<RingingUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            AlarmService.currentTrackInfo.collect { trackInfo ->
+                _uiState.update { state ->
+                    state.copy(
+                        currentTrackTitle = trackInfo.title,
+                        currentTrackArtist = trackInfo.artist,
+                        currentTrackCoverUrl = trackInfo.coverUrl
+                    )
+                }
+            }
+        }
+
+        viewModelScope.launch {
+            AlarmService.isRinging.collect { ringing ->
+                _uiState.update { it.copy(isRinging = ringing) }
+            }
+        }
+    }
 
     fun loadAlarm(alarmId: Long) {
         viewModelScope.launch {
@@ -41,21 +63,6 @@ class RingingViewModel @Inject constructor(
                     snoozeMinutes = entity.snoozeMinutes
                 )
             }
-        }
-    }
-
-    fun updateCurrentTime() {
-        val now = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"))
-        _uiState.update { it.copy(currentTime = now) }
-    }
-
-    fun updateTrackInfo(title: String, artist: String, coverUrl: String?) {
-        _uiState.update { state ->
-            state.copy(
-                currentTrackTitle = title,
-                currentTrackArtist = artist,
-                currentTrackCoverUrl = coverUrl
-            )
         }
     }
 }

@@ -25,6 +25,7 @@ import com.deezerwake.app.data.repository.AlarmRepository
 import com.deezerwake.app.data.repository.DeezerRepository
 import com.deezerwake.app.domain.model.Alarm
 import com.deezerwake.app.domain.model.toDomain
+import com.deezerwake.app.ui.ringing.AlarmRingingActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,9 +33,17 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
+
+data class TrackInfo(
+    val title: String = "",
+    val artist: String = "",
+    val coverUrl: String? = null
+)
 
 @AndroidEntryPoint
 class AlarmService : Service() {
@@ -57,16 +66,20 @@ class AlarmService : Service() {
     override fun onCreate() {
         super.onCreate()
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        _isRinging.value = false
+        _currentTrackInfo.value = TrackInfo()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
+                _isRinging.value = false
                 stopPlayback()
                 stopSelf()
                 return START_NOT_STICKY
             }
             ACTION_SNOOZE -> {
+                _isRinging.value = false
                 val minutes = intent.getIntExtra(EXTRA_SNOOZE_MINUTES, currentAlarm?.snoozeMinutes ?: 10)
                 currentAlarm?.let { scheduleSnooze(it, minutes) }
                 stopPlayback()
@@ -83,7 +96,6 @@ class AlarmService : Service() {
 
         acquireWakeLock()
         createNotificationChannel()
-        startForeground(NOTIFICATION_ID, buildNotification().build())
 
         serviceScope.launch {
             try {
@@ -95,13 +107,15 @@ class AlarmService : Service() {
                 val alarm = entity.toDomain()
                 currentAlarm = alarm
 
+                val notification = buildNotification(alarmId).build()
+                startForeground(NOTIFICATION_ID, notification)
+                _isRinging.value = true
+
                 when (alarm.playMode) {
                     "DEEPLINK" -> handleDeepLinkMode(alarm)
                     "INTERNAL" -> startInternalPlayback(alarm)
                     else -> startInternalPlayback(alarm)
                 }
-
-                launchRingingActivity(alarmId)
 
             } catch (e: Exception) {
                 Log.e(TAG, "Error starting alarm", e)
@@ -133,11 +147,7 @@ class AlarmService : Service() {
                 }
                 else -> {
                     val playlistId = alarm.playlistId
-                    if (playlistId != null) {
-                        Uri.parse("deezer://playlist/$playlistId")
-                    } else {
-                        null
-                    }
+                    if (playlistId != null) Uri.parse("deezer://playlist/$playlistId") else null
                 }
             }
 
@@ -171,6 +181,7 @@ class AlarmService : Service() {
 
         val targetVolume = alarm.volumeLevel / 100f
         val track = pickRandomTrack(tracks)
+        broadcastTrackInfo(track)
         playTrack(track.preview, targetVolume)
 
         recordHistory(
@@ -199,6 +210,14 @@ class AlarmService : Service() {
 
     private fun pickRandomTrack(tracks: List<TrackDto>): TrackDto {
         return tracks.random()
+    }
+
+    private fun broadcastTrackInfo(track: TrackDto) {
+        _currentTrackInfo.value = TrackInfo(
+            title = track.title,
+            artist = track.artist?.name ?: "",
+            coverUrl = track.album?.cover_big ?: track.album?.cover_medium
+        )
     }
 
     private fun playTrack(previewUrl: String?, targetVolume: Float) {
@@ -244,6 +263,7 @@ class AlarmService : Service() {
         serviceScope.launch {
             delay(500)
             val track = pickRandomTrack(currentTracks)
+            broadcastTrackInfo(track)
             playTrack(track.preview, targetVolume)
         }
     }
@@ -340,7 +360,16 @@ class AlarmService : Service() {
         }
     }
 
-    private fun buildNotification(): NotificationCompat.Builder {
+    private fun buildNotification(alarmId: Long): NotificationCompat.Builder {
+        val fullScreenIntent = Intent(this, AlarmRingingActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            putExtra(EXTRA_ALARM_ID, alarmId)
+        }
+        val fullScreenPendingIntent = PendingIntent.getActivity(
+            this, 2, fullScreenIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val stopIntent = Intent(this, AlarmService::class.java).apply {
             action = ACTION_STOP
         }
@@ -360,26 +389,15 @@ class AlarmService : Service() {
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("DeezerWake")
-            .setContentText("Réveil en cours \uD83C\uDFB5")
+            .setContentText("Réveil en cours")
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
+            .setFullScreenIntent(fullScreenPendingIntent, true)
             .addAction(0, "Arrêter", stopPendingIntent)
             .addAction(0, "Snooze", snoozePendingIntent)
-    }
-
-    private fun launchRingingActivity(alarmId: Long) {
-        try {
-            val activityIntent = Intent().apply {
-                setClassName(packageName, "com.deezerwake.app.ui.ringing.AlarmRingingActivity")
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                putExtra(EXTRA_ALARM_ID, alarmId)
-            }
-            startActivity(activityIntent)
-        } catch (e: Exception) {
-            Log.e(TAG, "Could not launch AlarmRingingActivity", e)
-        }
     }
 
     private suspend fun recordHistory(
@@ -449,6 +467,8 @@ class AlarmService : Service() {
     }
 
     override fun onDestroy() {
+        _isRinging.value = false
+        _currentTrackInfo.value = TrackInfo()
         stopPlayback()
         releaseWakeLock()
         serviceScope.cancel()
@@ -466,5 +486,11 @@ class AlarmService : Service() {
         private const val SNOOZE_REQUEST_CODE_OFFSET = 10_000
         private const val FADE_STEP_INTERVAL_MS = 100L
         private const val DEEZER_PACKAGE = "deezer.android.app"
+
+        private val _isRinging = MutableStateFlow(false)
+        val isRinging: StateFlow<Boolean> = _isRinging.asStateFlow()
+
+        private val _currentTrackInfo = MutableStateFlow(TrackInfo())
+        val currentTrackInfo: StateFlow<TrackInfo> = _currentTrackInfo.asStateFlow()
     }
 }

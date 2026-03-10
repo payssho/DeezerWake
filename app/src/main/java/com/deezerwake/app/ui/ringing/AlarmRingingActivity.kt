@@ -1,6 +1,9 @@
 package com.deezerwake.app.ui.ringing
 
+import android.app.KeyguardManager
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -24,7 +27,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -50,6 +52,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -68,16 +71,21 @@ class AlarmRingingActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setShowWhenLocked(true)
-        setTurnScreenOn(true)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+            val keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+            keyguardManager.requestDismissKeyguard(this, null)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(
+                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                        or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                        or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
+            )
+        }
 
-        @Suppress("DEPRECATION")
-        window.addFlags(
-            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-                    or WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                    or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-                    or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
-        )
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         val alarmId = intent.getLongExtra(AlarmService.EXTRA_ALARM_ID, -1L)
         if (alarmId != -1L) {
@@ -87,10 +95,21 @@ class AlarmRingingActivity : ComponentActivity() {
         setContent {
             DeezerWakeTheme {
                 val state by viewModel.uiState.collectAsState()
+
+                LaunchedEffect(state.isRinging) {
+                    if (!state.isRinging) {
+                        finish()
+                    }
+                }
+
                 RingingScreen(
                     state = state,
-                    onSnooze = { sendSnooze(state.alarmId, state.snoozeMinutes) },
-                    onStop = { sendStop(); finish() }
+                    onSnooze = {
+                        sendSnooze(state.alarmId, state.snoozeMinutes)
+                    },
+                    onStop = {
+                        sendStop()
+                    }
                 )
             }
         }
@@ -101,6 +120,7 @@ class AlarmRingingActivity : ComponentActivity() {
             action = AlarmService.ACTION_STOP
         }
         startService(intent)
+        finish()
     }
 
     private fun sendSnooze(alarmId: Long, snoozeMinutes: Int) {
@@ -140,9 +160,9 @@ private fun RingingScreen(
     var currentTime by remember { mutableStateOf(state.currentTime) }
     LaunchedEffect(Unit) {
         while (true) {
-            delay(1000L)
             val now = java.time.LocalTime.now()
             currentTime = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+            delay(1000L)
         }
     }
 
@@ -175,6 +195,7 @@ private fun RingingScreen(
                     Text(
                         text = currentTime,
                         style = MaterialTheme.typography.displayLarge,
+                        fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
 
@@ -216,7 +237,7 @@ private fun RingingScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = "♪",
+                                    text = "\u266A",
                                     style = MaterialTheme.typography.displayLarge,
                                     color = Color.White.copy(alpha = 0.4f)
                                 )
@@ -227,8 +248,9 @@ private fun RingingScreen(
                     Spacer(modifier = Modifier.height(24.dp))
 
                     Text(
-                        text = state.currentTrackTitle.ifEmpty { "En attente…" },
-                        style = MaterialTheme.typography.titleLarge,
+                        text = state.currentTrackTitle.ifEmpty { "En attente\u2026" },
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
                         color = Color.White,
                         textAlign = TextAlign.Center,
                         maxLines = 2,
@@ -240,7 +262,7 @@ private fun RingingScreen(
                     Text(
                         text = state.currentTrackArtist,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White.copy(alpha = 0.5f),
+                        color = Color.White.copy(alpha = 0.6f),
                         textAlign = TextAlign.Center,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
