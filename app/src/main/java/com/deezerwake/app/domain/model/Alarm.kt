@@ -22,8 +22,8 @@ data class Alarm(
     val repeatDaysFormatted: String
         get() {
             if (repeatDays.isEmpty()) return "Une seule fois"
-            val dayNames = listOf("", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
-            return repeatDays.sorted().joinToString(", ") { dayNames.getOrElse(it) { "" } }
+            val dayLetters = listOf("", "L", "M", "M", "J", "V", "S", "D")
+            return repeatDays.sorted().joinToString(" ") { dayLetters.getOrElse(it) { "" } }
         }
 
     companion object {

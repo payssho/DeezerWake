@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -27,6 +28,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -108,20 +111,18 @@ fun AlarmListScreen(
                 },
                 actions = {
                     if (selectionMode) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Supprimer la sélection",
-                            tint = Color(0xFFFF5252),
-                            modifier = Modifier
-                                .padding(end = 16.dp)
-                                .size(24.dp)
-                                .combinedClickable(
-                                    onClick = {
-                                        viewModel.deleteAlarms(selectedIds.toList())
-                                        selectedIds = emptySet()
-                                    }
-                                )
-                        )
+                        androidx.compose.material3.IconButton(
+                            onClick = {
+                                viewModel.deleteAlarms(selectedIds.toList())
+                                selectedIds = emptySet()
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Supprimer la sélection",
+                                tint = Color(0xFFFF5252)
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -296,6 +297,7 @@ private fun SwipeableAlarmCard(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun AlarmCard(
     alarm: Alarm,

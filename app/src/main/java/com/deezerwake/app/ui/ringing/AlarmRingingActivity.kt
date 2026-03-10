@@ -297,12 +297,12 @@ private fun RingingScreen(
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
                                 imageVector = Icons.Default.Snooze,
-                                contentDescription = "Snooze",
+                                contentDescription = "Répéter plus tard",
                                 modifier = Modifier.size(32.dp)
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Snooze\n${state.snoozeMinutes} min",
+                                text = "Rappeler\n${state.snoozeMinutes} min",
                                 style = MaterialTheme.typography.labelLarge,
                                 textAlign = TextAlign.Center
                             )

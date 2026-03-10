@@ -120,9 +120,6 @@ fun AlarmEditScreen(
             viewModel.saveAlarm(updatedAlarm)
             onBack()
         },
-        onTestAlarm = { testAlarm ->
-            viewModel.testAlarm(testAlarm)
-        },
         onBack = onBack
     )
 }
@@ -136,7 +133,6 @@ private fun AlarmEditContent(
     favoritesTotal: Int?,
     isLoadingPlaylists: Boolean,
     onSave: (Alarm) -> Unit,
-    onTestAlarm: (Alarm) -> Unit,
     onBack: () -> Unit
 ) {
     var selectedHour by remember { mutableIntStateOf(alarm.hour) }
@@ -211,23 +207,30 @@ private fun AlarmEditContent(
 
             // ── Section 0 : Nom du réveil ──
             SectionTitle("Nom du réveil")
-            OutlinedTextField(
-                value = label,
-                onValueChange = { label = it },
-                modifier = Modifier
-                    .fillMaxWidth(),
-                singleLine = true,
-                placeholder = { Text("Ex: Réveil boulot, Week-end...") },
-                colors = TextFieldDefaults.outlinedTextFieldColors(
-                    focusedBorderColor = DeezerPurple,
-                    unfocusedBorderColor = DarkOutline.copy(alpha = 0.5f),
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    cursorColor = DeezerPurple,
-                    focusedPlaceholderColor = DarkOutline,
-                    unfocusedPlaceholderColor = DarkOutline
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = DarkSurface)
+            ) {
+                OutlinedTextField(
+                    value = label,
+                    onValueChange = { label = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                    singleLine = true,
+                    placeholder = { Text("Ex: Réveil boulot, Week-end...") },
+                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        cursorColor = DeezerPurple,
+                        focusedPlaceholderColor = DarkOutline,
+                        unfocusedPlaceholderColor = DarkOutline
+                    )
                 )
-            )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -421,46 +424,7 @@ private fun AlarmEditContent(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // ── Section 7 : Tester ──
-            OutlinedButton(
-                onClick = {
-                    if (!hasSource) return@OutlinedButton
-                    val testAlarm = Alarm(
-                        id = alarm.id,
-                        label = alarm.label,
-                        hour = selectedHour,
-                        minute = selectedMinute,
-                        repeatDays = selectedDays.toList().sorted(),
-                        isEnabled = true,
-                        playlistId = playlistId,
-                        playlistType = playlistType,
-                        playlistName = playlistName,
-                        playlistCoverUrl = playlistCoverUrl,
-                        volumeLevel = volume.toInt(),
-                        snoozeMinutes = snoozeMinutes,
-                        playMode = alarm.playMode,
-                        playbackMode = alarm.playbackMode
-                    )
-                    onTestAlarm(testAlarm)
-                },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = DeezerPurple
-                ),
-                border = BorderStroke(1.dp, DeezerPurple),
-                enabled = hasSource
-            ) {
-                Text(
-                    text = "Tester ce réveil",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(vertical = 4.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // ── Section 8 : Enregistrer ──
+            // ── Section 7 : Enregistrer ──
             Button(
                 onClick = {
                     if (!hasSource) return@Button
