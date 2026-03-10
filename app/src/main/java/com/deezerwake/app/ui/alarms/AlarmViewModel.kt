@@ -103,8 +103,9 @@ class AlarmViewModel @Inject constructor(
             minute = 30,
             isEnabled = true,
             volumeLevel = 80,
-            snoozeMinutes = 10,
-            playMode = "DEEPLINK"
+            snoozeMinutes = 5,
+            playMode = "INTERNAL",
+            playbackMode = Alarm.PLAYBACK_SHUFFLE
         )
     }
 

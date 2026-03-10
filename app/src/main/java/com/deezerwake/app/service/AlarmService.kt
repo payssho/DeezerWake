@@ -77,6 +77,8 @@ class AlarmService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Log.d(TAG, "onStartCommand: action=${intent?.action}, extras=${intent?.extras}")
+
         when (intent?.action) {
             ACTION_STOP -> {
                 _isRinging.value = false

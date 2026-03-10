@@ -1,0 +1,1076 @@
+﻿--------- beginning of main
+03-10 13:58:58.510 21503 21566 I GameTools: HoneyPlayStatus: [RESUME,menu,pwp,popup,scrnlck,fshortcut,capture,fmenu]
+03-10 13:58:58.511 21503 21503 I GameTools: AutoTouchProtectionHandlerTimer: start auto touch protection timer. reserved period: 178750 ms
+03-10 13:58:58.514 21645 21675 I [SC_ScreenRecorder]_RecorderStatusManager: getRecorderStatus() : 0
+03-10 13:58:58.516 21503 21636 I GameTools: UriContentManager: getValue: content://com.samsung.android.app.screenrecorder.provider/status: method: getScreenRecorderStatus(), value: Bundle[mParcelledData.dataSize=64]
+03-10 13:58:58.516 21503 21636 I GameTools: SettingsDBManager: putString: Secure: key: game_touch_fast_response: value: 0
+03-10 13:58:58.517 21503 21503 I GameTools: HP_ScreenRecordingFeature: stop:
+--------- beginning of system
+03-10 13:58:58.517  1449  2725 D KNOX_MDM_SettingsProvider: isChangeAllowed() : name = game_touch_fast_response
+03-10 13:58:58.517  1449  2725 D KNOX_MDM_SettingsProvider: edmUri: content://com.sec.knox.provider/RestrictionPolicy3
+03-10 13:58:58.517  1449  2725 D KNOX_MDM_SettingsProvider: projectionArgs: isSettingsChangesAllowed
+03-10 13:58:58.517  1449  2725 D KNOX_MDM_SettingsProvider: selectionArgs: false
+03-10 13:58:58.517  1449  2725 D KNOX_MDM_SettingsProvider: selectionArgs: 10090
+03-10 13:58:58.517  1449  2725 D SecContentProvider: query(), uri = 17 selection = isSettingsChangesAllowed
+03-10 13:58:58.517  1449  2725 D SecContentProvider: called from com.samsung.android.game.gametools
+03-10 13:58:58.517  1449  2725 D RestrictionPolicy: isSettingsChangesAllowedAsUser, userId 0 : true
+03-10 13:58:58.517  1449  2725 D KNOX_MDM_SettingsProvider: ret = 1
+03-10 13:58:58.519 21503 21503 I GameTools: FloatingPresenterModel: init:
+03-10 13:58:58.521 21503 21636 I GameTools: FeatureStore: startFeatures: GAME_FEATURE_QUICK_ACTION_FLOATING:GAME_FEATURE_HOT_KEY:game_feature_block_edge_panel:game_feature_block_auto_brightness:GAME_FEATURE_AUTO_TOUCH_PROTECTION:GAME_FEATURE_POWER_SAVING_WHILE_TOUCH_PROTECTION:game_feature_block_navigation_bar:game_feature_block_bixby:game_feature_screen_recording:game_feature_screenshot:game_feature_auto_control:game_feature_fast_response:
+03-10 13:58:58.521 21503 21636 I GameTools: RemoteRepository: registerUriObserver: content://com.samsung.android.app.screenrecorder.provider/status, method: getScreenRecorderStatus(), key: screen_recorder_status
+03-10 13:58:58.521 21503 21636 I GameTools: UriContentManager: registerObserver: content://com.samsung.android.app.screenrecorder.provider/status, method: getScreenRecorderStatus(), key: screen_recorder_status
+03-10 13:58:58.522 21503 21726 I GameTools: DreamTools: setProcessImportantThisPid
+03-10 13:58:58.522 21503 21726 I GameTools: DreamTools: 7.0.01.72, 700104072 softKeyVer.Vince.SEP16_OneUI7.X_250312 rpd:O1S [NORMAL, Phone] [3501 160000 L:false LN:false] [BIXBY, EDGE, MULTI0, REC, DEX, !pt]
+03-10 13:58:58.522 21503 21726 I GameTools: DreamToolsEventMgr: addEvent 1020
+03-10 13:58:58.522 21503 21726 I GameTools: DreamToolsEventMgr: process EVENT_PRIMARY_LOADING_APPLICATION_INFO END
+03-10 13:58:58.527 21503 21636 I GameTools: ScreenRecordingHelper: startObservation
+03-10 13:58:58.530   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.534  2898  2921 I Auth    : (REDACTED) [GetTokenResponse] Decryption key=%s success, service=%s
+03-10 13:58:58.538 21503 21561 I GameTools: HoneyPlayContext: DisplayInfo(width=1080, height=2400, rotation=0, density=3.0, densityDPI=480, dpRes=(360, 800))
+03-10 13:58:58.539 21503 21564 I GameTools: HoneyPlayContext: handleEvent: FOCUS_IN: runningAppInfo: packageName: com.supercell.clashroyale: userId: 0: albumName: Clash Royale
+03-10 13:58:58.549   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.550 20887 21026 W ModelLoader.cpp: Require to load PyTorch voltron module
+03-10 13:58:58.551 20887 21027 W ModelLoader.cpp: Require to load PyTorch voltron module
+03-10 13:58:58.557  2898  2989 I Auth    : (REDACTED) [GetTokenResponse] Decryption key=%s success, service=%s
+03-10 13:58:58.557   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B2 P64 
+03-10 13:58:58.559   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.560   688 11379 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10090, None
+03-10 13:58:58.569 21645 21708 I SamsungAnalytics605079: register setting status
+03-10 13:58:58.575 20887 21026 W ModelLoader.cpp: Require to load PyTorch voltron module
+03-10 13:58:58.590   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.597 20887 21027 W ModelLoader.cpp: Require to load PyTorch voltron module
+03-10 13:58:58.600   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.617 20887 21027 W ModelLoader.cpp: Require to load PyTorch voltron module
+03-10 13:58:58.620   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.621   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.625 20887 21026 W ModelLoader.cpp: Require to load PyTorch voltron module
+03-10 13:58:58.629 20887 21027 W ModelLoader.cpp: Require to load PyTorch voltron module
+03-10 13:58:58.634   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.635   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.644   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.645   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.659   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.663   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.684  1449  1964 D NetdEventListenerService: DNS Requested by 127, 10296(com.supercell.clashroyale), SUCCESS, 26ms
+03-10 13:58:58.686 21235 21724 I IPM     : Loaded training from /data/user/0/com.samsung.android.game.gos/cache/FBE_efe060_g
+03-10 13:58:58.686 21235 21724 I IPM     : Loaded training from /data/user/0/com.samsung.android.game.gos/cache/7a6aa9/FBE_5b412a_g
+03-10 13:58:58.690 21428 21749 D CompatChangeReporter: Compat change id reported: 270674727; UID 10296; state: ENABLED
+03-10 13:58:58.701   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.717  1449  1964 D NetdEventListenerService: DNS Requested by 127, 10296(com.supercell.clashroyale), SUCCESS, 25ms
+03-10 13:58:58.720 21503 21637 I GameTools: MainPanelPresenter: sorted features: 
+03-10 13:58:58.721 21503 21503 I GameTools: FloatingUIService: onCreate: CoroutineScope(coroutineContext=[a0{Active}@e34e1b5, CoroutineName(FloatingUIService:collecting), Dispatchers.Default])
+03-10 13:58:58.723 21503 21566 I GameTools: FloatingUIService: initToolsFeatures job canceled successfully.
+03-10 13:58:58.723 21503 21566 I GameTools: MainPanelPresenter: sorted features: [2]game_feature_auto_touch_protection: false[3]game_feature_screenshot: false[4]game_feature_screen_recording: false[7]game_feature_block_auto_brightness: false[8]game_feature_block_bixby: false
+03-10 13:58:58.727 21503 21503 I GameTools: FloatingUIService: onStartCommand: packageName:  com.supercell.clashroyale
+03-10 13:58:58.728  1449  4447 I BatteryService_BatteryPropertiesRegistrar: [getProperty]id:4
+03-10 13:58:58.728  1449  4447 I BatteryService_BatteryPropertiesRegistrar: [getProperty]prop.long:-9223372036854775808 ,prop.string:null
+03-10 13:58:58.729 21503 21563 I GameTools: FloatingPresenterModel: onStart: com.supercell.clashroyale
+03-10 13:58:58.730 21503 21561 I GameTools: FloatingPresenterModel: FloatingIntent.UpdateBatteryLevel: 6
+03-10 13:58:58.730 21235 21359 I GOS:AidlService: getPermissionInfo(), callerUid: 10090
+03-10 13:58:58.730 21235 21359 I GOS:GosService: requestWithJson(), command=get_global_data, caller=com.samsung.android.game.gametools, param=null
+03-10 13:58:58.736 21235 21244 I GOS:AidlService: getPermissionInfo(), callerUid: 10090
+03-10 13:58:58.736 21235 21244 I GOS:GosService: requestWithJson(), command=get_package_data, caller=com.samsung.android.game.gametools, param={"package_name":"com.supercell.clashroyale"}
+03-10 13:58:58.737 21235 21244 I GOS:DssFeature: getMergedEachModeDss()-merged: [100.0, 100.0, 100.0, 100.0], com.supercell.clashroyale
+03-10 13:58:58.737 21235 21244 I GOS:DssFeature: getMergedEachModeDss()-merged: [100.0, 100.0, 100.0, 100.0], com.supercell.clashroyale
+03-10 13:58:58.737  1449  4447 W ParceledListSlice: Element #64 is 20496 bytes.
+03-10 13:58:58.737  1449  1964 D NetdEventListenerService: DNS Requested by 127, 10296(com.supercell.clashroyale), SUCCESS, 34ms
+03-10 13:58:58.741 21235 21244 I GOS:DssFeature: getMergedEachModeDss()-merged: [100.0, 100.0, 100.0, 100.0], com.supercell.clashroyale
+03-10 13:58:58.741 21235 21244 I GOS:PackageCommand: getEachModeDss(), packageName: com.supercell.clashroyale, result: [100.0]
+03-10 13:58:58.742  1449  4447 W ParceledListSlice: Element #128 is 16752 bytes.
+03-10 13:58:58.744 21503 21637 I GameTools: MainPanelPresenter: init: popupApps: 0
+03-10 13:58:58.752  1449  2160 W ParceledListSlice: Element #41 is 20788 bytes.
+03-10 13:58:58.755 21503 21637 I GameTools: FloatingPresenterModel: FloatingIntent.UpdateTimeTick: mar. 10 mars: 13:58
+03-10 13:58:58.755 21503 21503 I GameTools: DreamToolsEventMgr: process EVENT_PRIMARY_DREAMTOOLS_ON_RESUME
+03-10 13:58:58.755 21503 21503 I GameTools: DreamToolsStatus: [RESUME,menu,pwp,popup,scrnlck,fshortcut,capture,fmenu]
+03-10 13:58:58.755 21503 21503 I GameTools: DreamToolsStatus: [alarmlck,gestlck,brightlck,bixbylck,edgelck,tempctl,ASL,navilock,rec,recfin,bixbyatt,priority,passthru]
+03-10 13:58:58.755 21503 21503 I GameTools: AutoScreenTouchLockEventChecker: startCheckAutoScreenTouchLock: 178500
+03-10 13:58:58.757 21503 21503 I GameTools: GamePerformanceMonitor: GOS supports GPP
+03-10 13:58:58.758 21503 21503 I GameTools: GamePerformanceMonitor: setAvailable : true
+03-10 13:58:58.758 21503 21503 I GameTools: FeatureImpl: checkPerformanceControl
+03-10 13:58:58.758 21503 21503 I GameTools: SettingData: setTemperatureControlOnRuntime : false
+03-10 13:58:58.758  1449  4447 D KNOX_MDM_SettingsProvider: isChangeAllowed() : name = game_auto_temperature_control
+03-10 13:58:58.758  1449  4447 D KNOX_MDM_SettingsProvider: edmUri: content://com.sec.knox.provider/RestrictionPolicy3
+03-10 13:58:58.758  1449  4447 D KNOX_MDM_SettingsProvider: projectionArgs: isSettingsChangesAllowed
+03-10 13:58:58.758  1449  4447 D KNOX_MDM_SettingsProvider: selectionArgs: false
+03-10 13:58:58.758  1449  4447 D KNOX_MDM_SettingsProvider: selectionArgs: 10090
+03-10 13:58:58.758  1449  4447 D SecContentProvider: query(), uri = 17 selection = isSettingsChangesAllowed
+03-10 13:58:58.758  1449  4447 D SecContentProvider: called from com.samsung.android.game.gametools
+03-10 13:58:58.758  1449  4447 D RestrictionPolicy: isSettingsChangesAllowedAsUser, userId 0 : true
+03-10 13:58:58.758  1449  4447 D KNOX_MDM_SettingsProvider: ret = 1
+03-10 13:58:58.758 21503 21503 I GameTools: GamePerformanceMonitor: updateControlStateWithGOS
+03-10 13:58:58.758 21503 21503 I GameTools: GosQueryUtil: bind::try binding
+03-10 13:58:58.758 21503 21503 I GameTools: GosQueryUtil: setState : BINDING
+03-10 13:58:58.758 21503 21503 I GameTools: GosQueryUtil: bindInternal::bindService
+03-10 13:58:58.759  1449  2126 W ParceledListSlice: Element #64 is 23464 bytes.
+03-10 13:58:58.760 20887 21026 E msgr.ActionQueryTaskListener: 0 onTaskStart FOREGROUND modules: [executorch]
+03-10 13:58:58.762 20887 21026 E msgr.ActionQueryTaskListener: 0 onLoadBatchStart FOREGROUND modules: [executorch]
+03-10 13:58:58.766 21503 21503 I GameTools: GamePlugin: checkPeriod: true
+03-10 13:58:58.767 21503 21503 I GameTools: package not exist : com.samsung.android.game.gamelab
+03-10 13:58:58.768  1449  4801 W ParceledListSlice: Element #128 is 21616 bytes.
+03-10 13:58:58.768 21503 21503 I GameTools: isOnLine: true
+03-10 13:58:58.768 21503 21503 I GameTools: GamePlugin: checkGamePluginCategoryFromServer
+03-10 13:58:58.773 20887 21026 W SoLoader: Registering application split executorch split_executorch.apk
+03-10 13:58:58.775   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.775 21503 21563 E .game.gametools: Invalid resource ID 0x00000000.
+03-10 13:58:58.776 20887 21026 W SoLoader: Prepending SoSource executorch-asset-libs: SuperpackSoSource[root = /data/data/com.facebook.orca/modules/executorch_0cf3aa005323a8359f67e134ebe557607015f562a7af01efb14ae35fa35e11dd/lib-compressed/arm64-v8a/879726984/asset-libs flags = 1 zipSource = /data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/split_executorch.apk compressedPath = assets/executorch/libs.spo identity = executorch]
+03-10 13:58:58.787   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.788 21503 21636 I GameTools: FloatingPresenterModel: stored list size: 10
+03-10 13:58:58.788   688 11379 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.791 20887 21026 E msgr.ActionQueryTaskListener: 0 onLoadBatchComplete exception: null FOREGROUND modules: [executorch]
+03-10 13:58:58.793 21503 21503 I GameTools: FeatureImpl: checkPassThrough
+03-10 13:58:58.795 20887 20951 E msgr.ActionQueryTaskListener: 0 onTaskComplete [true,false,] FOREGROUND modules: [executorch]
+03-10 13:58:58.796 20887 20964 W SoLoader[NativeDeps]: Couldn't find libdynamic_executorch.so in native deps file
+03-10 13:58:58.797 20887 20964 W SoLoader[NativeDeps]: Falling back to custom ELF parsing when loading libdynamic_executorch.so, this can be slow
+03-10 13:58:58.799 21503 21503 I GameTools: DynamicExternalRequestReceiver: receiver registered
+03-10 13:58:58.799 21503 21503 I GameTools: DreamToolsEventMgr: process EVENT_PRIMARY_DREAMTOOLS_ON_RESUME END
+03-10 13:58:58.800   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.800 21503 21503 I GameTools: BigDataService: onCreate:
+03-10 13:58:58.802 21503 21503 I GameTools: BigDataService: onStartCommand:
+03-10 13:58:58.803 21503 21503 I GameTools: ExternalRequestHandleService: onCreate: register receiver: false
+03-10 13:58:58.804   688 11379 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.808 21727 21772 W app.samsungapps: Suspending all threads took: 8.344ms
+03-10 13:58:58.814   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.817   688 11379 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.825 21727 21772 W app.samsungapps: Loading /data/app/~~IiYBiy2Uz2TEZute_VsPMw==/com.google.android.gms-vZEhDuam__oc21I8mLijCw==/oat/arm64/base.odex non-executable as it requires an image which we failed to load
+03-10 13:58:58.843   689   689 W keymaster_tee: [WRN]begin req PARAMS: A32 B32 P1 
+03-10 13:58:58.856   688 11379 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10296, None
+03-10 13:58:58.857 27956 21672 I GamesModuleInfoProvider: (REDACTED) Retrieved module info: %s
+03-10 13:58:58.863  1449  1591 D PowerManagerService: UserActivityStateListenerState: 0
+03-10 13:58:58.864 20887 20964 W SoLoader[NativeDeps]: Couldn't find libxplat_executorch_runtime_kernel_operator_registryAndroid.so in native deps file
+03-10 13:58:58.864 20887 20964 W SoLoader[NativeDeps]: Falling back to custom ELF parsing when loading libxplat_executorch_runtime_kernel_operator_registryAndroid.so, this can be slow
+03-10 13:58:58.877 21503 21503 I GameTools: MainPanelPresenter: UIUpdateScope: launch: init:
+03-10 13:58:58.877 21503 21503 I GameTools: MainPanelPresenter: stateFeature: FeatureState: [(game_feature_block_bixby, false), (game_feature_block_edge_panel, false), (game_feature_block_auto_brightness, false), (game_feature_block_navigation_bar, false), (game_feature_screen_recording, false), (game_feature_clear_bg_process, false), (game_feature_fast_response, false)]
+03-10 13:58:58.877 21503 21503 I GameTools: MainPanelPresenter: perfSimpleData: observe: {memory: 0.0, temperature: 0.0}
+03-10 13:58:58.878 21503 21503 I GameTools: MainPanelPresenter: observe: popupAppList: 0
+03-10 13:58:58.878 21503 21503 I GameTools: ShortcutBarPresenter: show
+03-10 13:58:58.878 21503 21562 I GameTools: FloatingPresenterModel: FloatingIntent.UpdateBatteryLevel: 6
+03-10 13:58:58.878 21503 21562 I GameTools: HoneyPlayContext: DisplayInfo(width=1080, height=2400, rotation=0, density=3.0, densityDPI=480, dpRes=(360, 800))
+03-10 13:58:58.878 21503 21503 I WindowManager: WindowManagerGlobal#addView, ty=2006, view=android.view.View{dd7514 V.ED..... ......ID 0,0-0,0}, caller=android.view.WindowManagerImpl.addView:158 Z2.a.a:35 l3.F.b:23 
+03-10 13:58:58.885 21503 21563 I AppIconSolution: return the original icon because tray option is set to None for com.supercell.clashroyale, isNight = false
+03-10 13:58:58.887 21235 21235 I GOS:FpsController: updateMaxFps modes=[{id=1, width=1080, height=2400, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[48.000004, 60.000004, 96.00001], supportedHdrTypes=[2, 3, 4]}, {id=2, width=1080, height=2400, fps=96.00001, vsync=96.00001, synthetic=false, alternativeRefreshRates=[48.000004, 60.000004, 120.00001], supportedHdrTypes=[2, 3, 4]}, {id=3, width=1080, height=2400, fps=60.000004, vsync=60.000004, synthetic=false, alternativeRefreshRates=[48.000004, 96.00001, 120.00001], supportedHdrTypes=[2, 3, 4]}, {id=4, width=1080, height=2400, fps=48.000004, vsync=48.000004, synthetic=false, alternativeRefreshRates=[60.000004, 96.00001, 120.00001], supportedHdrTypes=[2, 3, 4]}]
+03-10 13:58:58.888 21235 21235 I GOS:FpsController: updateMaxFps maxFps=120
+03-10 13:58:58.888 21235 21235 I GOS:FpsController: requestFpsFixedValue(120, GOS)
+03-10 13:58:58.888 21235 21235 I GOS:FpsController: setMinMapFps(): fps: 120
+03-10 13:58:58.888 20887 20964 D nativeloader: Load /data/data/com.facebook.orca/modules/executorch_0cf3aa005323a8359f67e134ebe557607015f562a7af01efb14ae35fa35e11dd/lib-compressed/arm64-v8a/879726984/asset-libs/libxplat_executorch_runtime_kernel_operator_registryAndroid.so using class loader ns clns-7 (caller=/data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/base.apk): ok
+03-10 13:58:58.890  1449  2725 D SGM:GameManager: setTargetFrameRate(), mCurrentUserId: 0, callerUserId: 0
+03-10 13:58:58.890  1109  3564 I SurfaceFlinger: DFS = 120 
+03-10 13:58:58.890  1449  4117 D PackageManager: setEnabledSetting : userId = 0 packageName = com.sec.android.app.samsungapps cmp = androidx.work.impl.background.systemjob.SystemJobService newState = 1 callingPackage = com.sec.android.app.samsungapps
+03-10 13:58:58.891  1449  4117 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.sec.android.app.samsungapps userId : 0
+03-10 13:58:58.891  1449  4117 D ApplicationPolicy: getApplicationComponentState : pkg = com.sec.android.app.samsungapps userId : 0
+03-10 13:58:58.902 21235 21724 E IPM     : Disabled bus min frequency control: failed to initialize
+03-10 13:58:58.921  3991  4555 I SDHMS:x : SIOP:: AP:497 BAT:356 USB:320 CHG:455 PA:437 CP:447 WIFI:452 CF:384 BLK:0 SUBBAT:0 SKIN:391 SKINF:390 SKINB:393 LRP:393 LRP2:391 LRF:390 LRB:393 LRF2:383 LRB2:391 AP2:390 CHG2:387 MEM2:391 WIFI2:388 RCV2:371 SPK2:318 FCAM:317 UPSPK:372 DNSPK:315 AVGCUR:-521 AVGSYS:1153 POWER:-1867
+03-10 13:58:58.923  1449  1964 D NetdEventListenerService: DNS Requested by 127, 10090(com.samsung.android.game.gametools), SUCCESS, 40ms
+03-10 13:58:58.947  1449  1964 D NetdEventListenerService: DNS Requested by 127, 10239(com.google.android.gsf,...), SUCCESS, 38ms
+03-10 13:58:58.969  1449  4117 D PowerManagerService: [api] setMasterBrightnessLimit : lowerLimit : -1  upperLimit : 355  mMasterBrightnessLimitPeriod : 200 (uid: 1000 pid: 3991)
+03-10 13:58:58.971  3991  4129 I SDHMS:N0: p2p-if:: false, , 
+03-10 13:58:58.973  1449  1591 D PowerManagerService: [api] BrightnessLimitRunnable done
+03-10 13:58:58.974 27956 27956 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.signin.service.INTERNAL_START id=identifierhack:ffd1e25d-efcd-4c79-ba78-6d2d61cf436a pkg=com.google.android.gms (has extras) }
+03-10 13:58:58.974 27956 21597 I SignInPerformer-14: (REDACTED) Successfully authorized %s
+03-10 13:58:58.974 27956 21597 I PlayerManager: (REDACTED) Fetching player: account [%s] gamePackageName [%s] forceServerFetch [%s] getLegacyPlayerIdResponse [%s]
+03-10 13:58:58.981 27956 21597 I PlayerManager: (REDACTED) Found player: account [%s] validatedLegacyPlayerId [%s] playerId [%s] legacyPlayerId [%s]
+03-10 13:58:58.982 27956 21597 I SignInPerformer-14: (REDACTED) Successfully found player (id [%s], originalId [%s], displayName [%s]) for account [%s]
+03-10 13:58:58.989 27956 21597 I SignInPerformer-14: (REDACTED) Successfully found game: displayName [%s], applicationId [%s], packageName [%s]
+03-10 13:58:58.990 21503 21503 I ViewRootImpl: dVRR is disabled
+03-10 13:58:58.993 27956  4383 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+03-10 13:58:58.994  1449  1830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+03-10 13:58:58.995  1449  1830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+03-10 13:58:58.995  1449  1830 D InetDiagMessage: Destroyed live tcp sockets for uids={10411} in 2ms
+03-10 13:58:58.995  1449  1830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+03-10 13:58:58.996  1449  1830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+03-10 13:58:58.996  1449  1830 D InetDiagMessage: Destroyed live tcp sockets for uids={20411} in 1ms
+03-10 13:58:58.998 27956  4383 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@260632035@26.06.32 (260400-869789857):204)
+03-10 13:58:58.998 27956  4383 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@260632035@26.06.32 (260400-869789857):4)
+03-10 13:58:59.005  1109  1142 I SurfaceFlinger: id=69665 createSurf, flag=84004, WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665
+03-10 13:58:59.006 27956 21597 W PlayGamesServices[DataBroker]: No player ID found when refreshing
+03-10 13:58:59.009  1449  2160 D InputTransport: Input channel constructed: '1c6f6aa', fd=1221
+03-10 13:58:59.009  1449  2160 D InputTransport: Input channel constructed: '1c6f6aa', fd=1229
+03-10 13:58:59.009  1449  2160 D InputTransport: Input channel constructed: '1c6f6aa', fd=1260
+03-10 13:58:59.011  1109  1142 I SurfaceFlinger: id=69666 createSurf, flag=84004, 1c6f6aa GameBooster ShortcutBar Helper#69666
+03-10 13:58:59.014  1449  2160 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+03-10 13:58:59.018  1449  2160 D InputTransport: Input channel destroyed: '1c6f6aa', fd=1260
+03-10 13:58:59.019  1109  1109 I SurfaceFlinger: [WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665] attach to parent LayerHierarchy{RequestedLayerState{Leaf:18:23#30 parentId=29} 3 children}
+03-10 13:58:59.019  1109  1109 I SurfaceFlinger: [1c6f6aa GameBooster ShortcutBar Helper#69666] attach to parent LayerHierarchy{RequestedLayerState{WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665 parentId=30} 1 children}
+03-10 13:58:59.025 21503 21503 I InsetsController: onStateChanged: host=GameBooster ShortcutBar Helper, from=android.view.ViewRootImpl.setView:1999, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2400), mDisplayCutout=DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=108, center=Point(108, 108)}, RoundedCorner{position=TopRight, radius=108, center=Point(972, 108)}, RoundedCorner{position=BottomRight, radius=108, center=Point(972, 2292)}, RoundedCorner{position=BottomLeft, radius=108, center=Point(108, 2292)}]}  mRoundedCornerFrame=Rect(0, 0 - 0, 0), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 80) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {ab780005 mType=mandatorySystemGestures mFrame=[0,0][1080,116] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,80] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {7fd40001 mType=navigationBars mFrame=[0,2355][1080,2400] mVisible=false mFlags=SUPPRESS_SCRIM mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40004 mType=systemGestures mFrame=[0,0][90,2400] mVisible=true mFlags= mSideHint=LEFT mBoundingRects=null}, InsetsSource: {7fd40005 mType=mandatorySystemGestures mFrame=[0,2304][1080,2400] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40006 mType=tappableElement mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {7fd40024 mType=systemGestures mFrame=[990,0][1080,2400] mVisible=true mFlags= mSideHint=RIGHT mBoundingRects=null} }
+03-10 13:58:59.026 21503 21503 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: synced displayState. AttachInfo displayState=2
+03-10 13:58:59.026 21503 21503 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: setView = android.view.View@dd7514 IsHRR=false TM=true
+03-10 13:58:59.026 21503 21503 I GameTools: ShortcutBarPresenter: observe: displayInfo: rotation: 0
+03-10 13:58:59.035  1109  1109 I SurfaceFlinger: Layer [WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665] hidden!! flag(0)
+03-10 13:58:59.036  1109  1109 I SurfaceFlinger: Layer [1c6f6aa GameBooster ShortcutBar Helper#69666] hidden!! flag(0)
+03-10 13:58:59.037 27956 21597 W PlayGamesServices[DataBroker]: No player ID found when refreshing
+03-10 13:58:59.041 21503 21503 I GameTools: HoneyPlayStatus: [RESUME,menu,pwp,popup,scrnlck,fshortcut,capture,FMENU]
+03-10 13:58:59.041 21503 21503 I GameTools: GosQueryUtil: onServiceConnected +
+03-10 13:58:59.041 21503 21503 I GameTools: GosQueryUtil: setState : BOUND
+03-10 13:58:59.041 21503 21503 I GameTools: GosQueryUtil: onServiceConnected -
+03-10 13:58:59.041 21503 21503 I GameTools: ShortcutBarPresenter: observe: displayInfo: rotation: 0
+03-10 13:58:59.041 21503 21639 I GameTools: GosQueryUtil: subscribeMonitoredAppUninstalledEvent
+03-10 13:58:59.041 21503 21563 I GameTools: FloatingPresenterModel: launch job: ShortcutBarInfo: com.supercell.clashroyale, PORTRAIT
+03-10 13:58:59.042 27956 21597 W PlayGamesServices[DataBroker]: No player ID found when refreshing
+03-10 13:58:59.042 21503 21503 I GameTools: MainPanelPresenter: stateMainUI: RunningAppInfo: com.supercell.clashroyale: performanceMode: PERFORMANCE_HIGH
+03-10 13:58:59.042 21235 21244 I GOS:AidlService: getPermissionInfo(), callerUid: 10090
+03-10 13:58:59.042 21235 21244 I GOS:GosService: requestWithJson(), command=subscribe_events, caller=com.samsung.android.game.gametools, param={"events":"MONITORED_APP_UNINSTALLED","intent_action_name":"com.samsung.android.game.gos.MONITORED_APP_UNINSTALLED","subscriber_name":"com.samsung.android.game.gametools","flags":32}
+03-10 13:58:59.045 21235 21244 I GOS:EventCommand: subscribeEvents(), jsonParam: {"events":"MONITORED_APP_UNINSTALLED","intent_action_name":"com.samsung.android.game.gos.MONITORED_APP_UNINSTALLED","subscriber_name":"com.samsung.android.game.gametools","flags":32}
+03-10 13:58:59.052 21503 21639 I GameTools: GosQueryUtil: subscribeMonitoredAppUninstalledEvent : true
+03-10 13:58:59.052 21503 21639 I GameTools: GosQueryUtil: getGPPStateString
+03-10 13:58:59.052 21235 21244 I GOS:AidlService: getPermissionInfo(), callerUid: 10090
+03-10 13:58:59.052 21235 21244 I GOS:GosService: requestWithJson(), command=get_gpp_state, caller=com.samsung.android.game.gametools, param=null
+03-10 13:58:59.053 21503 21639 I GameTools: GamePerformanceMonitor: auto_control_status_level::0
+03-10 13:58:59.053 27956 21597 I GmsCoreAccountHinter: (REDACTED) Game %s has Games Java SDK version %s. Second generation SDK. Won't update active gmscore account.
+03-10 13:58:59.062  1449  2160 D PowerManagerService: displayReady: false groupId=0
+03-10 13:58:59.063  1449  2160 D ConnectivityService: requestNetwork for uid/pid:10090/21503 activeRequest: null callbackRequest: 38520 [NetworkRequest [ REQUEST id=38521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10090 RequestorUid: 10090 RequestorPkg: com.samsung.android.game.gametools UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST
+03-10 13:58:59.064 21503 21503 I GameTools: ShortcutBarPresenter: onApplyWindowInsets | displayCutout:DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+03-10 13:58:59.064  1449  1591 D DisplayPowerController2[0]: animateScreenStateChange: target=ON, mIsEnabled=true
+03-10 13:58:59.064  1449  1591 D PowerManagerService: displayReady: true groupId=0
+03-10 13:58:59.065  1449  1830 D ConnectivityService:    accepting network in place of null for NetworkRequest [ REQUEST id=38521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10090 RequestorUid: 10090 RequestorPkg: com.samsung.android.game.gametools UnderlyingNetworks: Null] ]
+03-10 13:58:59.066  1449  4117 D CoreBackPreview: Window{1c6f6aa u0 GameBooster ShortcutBar Helper}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a76546f, mPriority=0, mIsAnimationCallback=false}
+03-10 13:58:59.066  1449  4801 V WindowManager: Relayout Window{1c6f6aa u0 GameBooster ShortcutBar Helper}: viewVisibility=0 req=1080x2400 ty=2006 d0
+03-10 13:58:59.066  1449  1830 D ConnectivityService: Rematched networks [computed 0ms] [applied 0ms] [issued 1]
+03-10 13:58:59.066  1449  1830 D ConnectivityService: NetworkReassignment :
+03-10 13:58:59.066  1449  1830 D ConnectivityService:   38521 : null ÔåÆ 127
+03-10 13:58:59.067  1109  1142 I SurfaceFlinger: id=69667 createSurf, flag=44004, GameBooster ShortcutBar Helper$_21503#69667
+03-10 13:58:59.067  1449  1818 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=38521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10090 RequestorUid: 10090 RequestorPkg: com.samsung.android.game.gametools UnderlyingNetworks: Null] ]
+03-10 13:58:59.067  1449  1818 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=38521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10090 RequestorUid: 10090 RequestorPkg: com.samsung.android.game.gametools UnderlyingNetworks: Null] ]
+03-10 13:58:59.067  1449  1818 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=38521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10090 RequestorUid: 10090 RequestorPkg: com.samsung.android.game.gametools UnderlyingNetworks: Null] ]
+03-10 13:58:59.067  1449  1818 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=38521, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10090 RequestorUid: 10090 RequestorPkg: com.samsung.android.game.gametools UnderlyingNetworks: Null] ]
+03-10 13:58:59.069 27956 21597 W PlayGamesServices[DataBroker]: No player ID found when refreshing
+03-10 13:58:59.069  1109  1109 I SurfaceFlinger: [GameBooster ShortcutBar Helper$_21503#69667] attach to parent LayerHierarchy{RequestedLayerState{1c6f6aa GameBooster ShortcutBar Helper#69666 parentId=69665} 1 children}
+03-10 13:58:59.072  1449  4801 D WindowManager: makeSurface duration=5 name=GameBooster ShortcutBar Helper$_21503
+03-10 13:58:59.077  1449  4801 V WindowManager: Relayout hash=1c6f6aa, pid=21503, syncId=-1: mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=SYSTEM_OVERLAY fmt=TRANSLUCENT sysuil=true
+03-10 13:58:59.077  1449  4801 V WindowManager:   fl=1000338
+03-10 13:58:59.077  1449  4801 V WindowManager:   pfl=10000000
+03-10 13:58:59.077  1449  4801 V WindowManager:   bhv=1
+03-10 13:58:59.077  1449  4801 V WindowManager:   fitTypes=2
+03-10 13:58:59.077  1449  4801 V WindowManager:   frameRateBoostOnTouch=true
+03-10 13:58:59.077  1449  4801 V WindowManager:   dvrrWindowFrameRateHint=true naviIconColor=0
+03-10 13:58:59.077  1449  4801 V WindowManager:   sfl=20000}
+03-10 13:58:59.079 21503 21503 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GameBooster ShortcutBar Helper]@5fdcb75 mNativeObject= 0xb400007a7796a5d0 sc.mNativeObject= 0xb4000079a795bd10 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 android.view.Choreographer$CallbackRecord.run:1760 android.view.Choreographer.doCallbacks:1216 android.view.Choreographer.doFrame:1142 android.view.Choreographer$FrameDisplayEventReceiver.run:1707 
+03-10 13:58:59.079 21503 21503 I BLASTBufferQueue_Java: update, w= 1080 h= 2400 mName = VRI[GameBooster ShortcutBar Helper]@5fdcb75 mNativeObject= 0xb400007a7796a5d0 sc.mNativeObject= 0xb4000079a795bd10 format= -3 caller= android.graphics.BLASTBufferQueue.<init>:88 android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 
+03-10 13:58:59.079 21503 21503 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: Relayout returned: old=(0,0,1080,2400) new=(0,0,1080,2400) relayoutAsync=false req=(1080,2400)0 dur=13 res=0x3 s={true 0xb40000789796a6c0} ch=true seqId=0
+03-10 13:58:59.080 21503 21503 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: performConfigurationChange setNightDimText nightDimLevel=0
+03-10 13:58:59.082 21503 21503 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: Creating new active sync group VRI[GameBooster ShortcutBar Helper]@5fdcb75#1
+03-10 13:58:59.087 21503 21636 I AppIconSolution: return the original icon because tray option is set to None for com.whatsapp, isNight = false
+03-10 13:58:59.089  1991  2123 D Am      : Broadcasting: Intent { act=com.samsung.intent.action.BIG_DATA_INFO (has extras) }
+03-10 13:58:59.097  1449  1843 I NSLocationMonitor: Broadcast receiver, action=com.samsung.intent.action.BIG_DATA_INFO
+03-10 13:58:59.098  1991  1991 D SemBigDataInfoController: Intent: com.samsung.intent.action.BIG_DATA_INFO
+03-10 13:58:59.098  1991  1991 D SemBigDataInfoController: BIG_DATA insertLog slot: 0, feature: CMAI
+03-10 13:58:59.114  1991  2789 D Am      : Broadcast completed: result=0
+03-10 13:58:59.115  1449  1575 D BatteryStatsImpl: SemModemActivityInfo{ SleepTimeMs=232 IdleTimeMs=1355 mNr=MobileActivity{ txTimeMs[]=[0, 0, 0, 0, 0] rxTimeMs=0 txBytes=0 rxBytes=0 } mLc=MobileActivity{ txTimeMs[]=[384, 576, 268, 16, 0] rxTimeMs=3497 txBytes=129348 rxBytes=449907 } }
+03-10 13:58:59.115  1991  1991 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=315923860 mSleepTimeMs=190971254 mIdleTimeMs=22735210 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[1721536, 1910065, 5764724, 6061318, 2856796],mRxTimeMs=115365463}]}
+03-10 13:58:59.122 27956 21597 W PlayGamesServices[DataBroker]: No player ID found when refreshing
+03-10 13:58:59.122 27956 21597 W PlayGamesServices[DataBroker]: No player ID found when refreshing
+03-10 13:58:59.123 27956 21597 I SignInManagerV2: (REDACTED) Recorded sign-in successful: request[%s]
+03-10 13:58:59.124 27956 21597 I AlertsManager: (REDACTED) Limit of 'settings location' alerts (%d) is reached (session=%s)
+03-10 13:58:59.136 27956 21597 I SignInPerformer-14: (REDACTED) Connection from [%s], returning true for shouldShowWelcomePopup.
+03-10 13:58:59.140 27956 21597 I GetGamesServiceV2Op: (REDACTED) Successfully brokered GamesService for request %s
+03-10 13:58:59.142 27956 31014 W PlayGamesServices[UiUtils]: AppVersion: Cannot find the installed destination app.
+03-10 13:58:59.142 21503 21806 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: mWNT: t=0xb40000798797f190 mBlastBufferQueue=0xb400007a7796a5d0 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$11.onFrameDraw:15016 android.view.ThreadedRenderer$1.onFrameDraw:761 <bottom of call stack> 
+03-10 13:58:59.142 27956 31014 W PlayGamesServices[UiUtils]: AppVersionName: Cannot find the installed destination app.
+03-10 13:58:59.142 21503 21806 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: Setting up sync and frameCommitCallback
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 129417615ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 146090384ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 162974653ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 179729230ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 196360615ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 213520653ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 230179961ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 129002038ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 145896461ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 162518576ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 179328499ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 196579076ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 213530999ns
+03-10 13:58:59.146 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 230154115ns
+03-10 13:58:59.149 21428 21428 I WebViewFactory: Loading com.google.android.webview version 145.0.7632.120 (code 763212003)
+03-10 13:58:59.158 16817 21789 W System.err: FlagsHookHelper: skip hook flags method getInstanceHook
+03-10 13:58:59.162 27956  4383 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+03-10 13:58:59.162 27956  4383 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@260632035@26.06.32 (260400-869789857):204)
+03-10 13:58:59.162 27956  4383 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@260632035@26.06.32 (260400-869789857):4)
+03-10 13:58:59.169 21428 21428 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=ecd218c6 mResDir=null mSplitDirs=[] mOverlayDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk,/data/resource-cache/android-SemWT_G_MonetPalette-upAN.frro] mLibDirs=[/data/app/~~OGTkGeevezbyqQE7kgzPOg==/com.google.android.webview-EFrjZQEjLbWEz0PF__E_rw==/base.apk,/system/framework/android.test.base.jar,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={480dpi always-compat} mLoaders=[]}
+03-10 13:58:59.173 21428 21428 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+03-10 13:58:59.173 21428 21428 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+03-10 13:58:59.174  1449  4117 E AppOps  : package com.google.android.play.games not found, can't check for attributionTag null
+03-10 13:58:59.189 27956 29166 I ScopedIdsTransformer: (REDACTED) Replacing [%s] with [%s]
+03-10 13:58:59.196 21428 21428 D nativeloader: Configuring clns-9 for other apk /data/app/~~OGTkGeevezbyqQE7kgzPOg==/com.google.android.webview-EFrjZQEjLbWEz0PF__E_rw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~OGTkGeevezbyqQE7kgzPOg==/com.google.android.webview-EFrjZQEjLbWEz0PF__E_rw==/lib/arm64:/data/app/~~OGTkGeevezbyqQE7kgzPOg==/com.google.android.webview-EFrjZQEjLbWEz0PF__E_rw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+03-10 13:58:59.197 21727 21727 I [SAUI]  : StickerCenterAsyncQueryHandler::initialize
+03-10 13:58:59.199 21727 21812 I [SAUI]  : DownloadPauseDataController::recovered PausedList size 0
+03-10 13:58:59.199 20887 20964 D nativeloader: Load /data/data/com.facebook.orca/lib-compressed/libmantlemerged.so using class loader ns clns-7 (caller=/data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/base.apk): ok
+03-10 13:58:59.234 21503 21790 I BLASTBufferQueue: [VRI[GameBooster ShortcutBar Helper]@5fdcb75#0](f:0,a:0,s:0) onFrameAvailable the first frame is available
+03-10 13:58:59.235 21503 21790 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+03-10 13:58:59.235  1109  3564 I SurfaceFlinger: [GameBooster ShortcutBar Helper$_21503#69667] setTransactionState with the first frame. bufferData(ID: 92354681765888, frameNumber: 1)
+03-10 13:58:59.239  1449  2725 D WindowManager: finishDrawingWindow: Window{1c6f6aa u0 GameBooster ShortcutBar Helper} mDrawState=DRAW_PENDING seqId=0
+03-10 13:58:59.239 21503 21636 I AppIconSolution: return the original icon because tray option is set to None for com.google.android.youtube, isNight = false
+03-10 13:58:59.240 21503 21503 I GameTools: ShortcutBarPresenter: addMenuLayoutToWindow
+03-10 13:58:59.240 21503 21503 I WindowManager: WindowManagerGlobal#addView, ty=2431, view=com.samsung.android.game.gametools.common.view.SystemGestureExcludedFrameLayout{8f483e8 V.E...... ......I. 0,0-0,0}, caller=android.view.WindowManagerImpl.addView:158 Z2.a.a:35 l3.v.run:246 
+03-10 13:58:59.241  1449  1558 V WindowManager: performShowLocked: mDrawState=HAS_DRAWN in Window{1c6f6aa u0 GameBooster ShortcutBar Helper}
+03-10 13:58:59.241 21503 21503 I ViewRootImpl: dVRR is disabled
+03-10 13:58:59.242 21727 21727 I [SAUI]  : JobManager::current existing jobs [(job:1203018/com.sec.android.app.samsungapps/.jobscheduling.PollJobService), (job:1203003/com.sec.android.app.samsungapps/.jobscheduling.PollJobService), (job:1203016/com.sec.android.app.samsungapps/.jobscheduling.PollJobService), (job:1203011/com.sec.android.app.samsungapps/.jobscheduling.PollJobService), (job:1203007/com.sec.android.app.samsungapps/.jobscheduling.PollJobService), (job:1203005/com.sec.android.app.samsungapps/.jobscheduling.PollJobService), (job:1203009/com.sec.android.app.samsungapps/.jobscheduling.PollJobService), (job:1203017/com.sec.android.app.samsungapps/.jobscheduling.PollJobService)]
+03-10 13:58:59.243 20887 20964 D nativeloader: Load /data/data/com.facebook.orca/lib-compressed/lib_shared_rsysmergedlatest_rsysmergedstaging.so using class loader ns clns-7 (caller=/data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/base.apk): ok
+03-10 13:58:59.245  1109  3564 I SurfaceFlinger: id=69668 createSurf, flag=84004, WindowToken{7969074 type=2431 android.os.BinderProxy@d4d2047}#69668
+03-10 13:58:59.248  1449  4801 D InputTransport: Input channel constructed: '3c63fe0', fd=1260
+03-10 13:58:59.248  1449  4801 D InputTransport: Input channel constructed: '3c63fe0', fd=1261
+03-10 13:58:59.248  1449  4801 D InputTransport: Input channel constructed: '3c63fe0', fd=1263
+03-10 13:58:59.248  1109  3564 I SurfaceFlinger: id=69669 createSurf, flag=84004, 3c63fe0 GameBooster ShortcutBar#69669
+03-10 13:58:59.251  1449  4801 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+03-10 13:58:59.251  1449  4801 D InputTransport: Input channel destroyed: '3c63fe0', fd=1263
+03-10 13:58:59.251 21503 21503 I InsetsController: onStateChanged: host=GameBooster ShortcutBar, from=android.view.ViewRootImpl.setView:1999, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2400), mDisplayCutout=DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=108, center=Point(108, 108)}, RoundedCorner{position=TopRight, radius=108, center=Point(972, 108)}, RoundedCorner{position=BottomRight, radius=108, center=Point(972, 2292)}, RoundedCorner{position=BottomLeft, radius=108, center=Point(108, 2292)}]}  mRoundedCornerFrame=Rect(0, 0 - 0, 0), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 80) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {ab780000 mType=statusBars mFrame=[0,0][1080,80] mVisible=false mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {ab780005 mType=mandatorySystemGestures mFrame=[0,0][1080,116] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {ab780006 mType=tappableElement mFrame=[0,0][1080,80] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,80] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {7fd40001 mType=navigationBars mFrame=[0,2355][1080,2400] mVisible=false mFlags=SUPPRESS_SCRIM mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40004 mType=systemGestures mFrame=[0,0][90,2400] mVisible=true mFlags= mSideHint=LEFT mBoundingRects=null}, InsetsSource: {7fd40005 mType=mandatorySystemGestures mFrame=[0,2304][1080,2400] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40006 mType=tappableElement mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {7fd40024 mType=systemGestures mFrame=[990,0][1080,2400] mVisible=true mFlags= mSideHint=RIGHT mBoundingRects=null} }
+03-10 13:58:59.252 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: synced displayState. AttachInfo displayState=2
+03-10 13:58:59.252 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: setView = com.samsung.android.game.gametools.common.view.SystemGestureExcludedFrameLayout@8f483e8 IsHRR=false TM=true
+03-10 13:58:59.252 21503 21503 I WindowManager: WindowManagerGlobal#removeView, ty=2006, view=android.view.View{dd7514 V.ED..... ........ 0,0-1080,2400}, caller=android.view.WindowManagerGlobal.removeView:626 android.view.WindowManagerImpl.removeView:211 Z2.a.b:16 
+03-10 13:58:59.252  1109  1109 I SurfaceFlinger: [WindowToken{7969074 type=2431 android.os.BinderProxy@d4d2047}#69668] attach to parent LayerHierarchy{RequestedLayerState{Leaf:3:12#14 parentId=10 z=1} 3 children}
+03-10 13:58:59.252  1109  1109 I SurfaceFlinger: [3c63fe0 GameBooster ShortcutBar#69669] attach to parent LayerHierarchy{RequestedLayerState{WindowToken{7969074 type=2431 android.os.BinderProxy@d4d2047}#69668 parentId=14} 1 children}
+03-10 13:58:59.256 21503 21774 I GameTools: Stub: xml: <result>	<resultCode>0</resultCode> 	<resultMsg>Success</resultMsg>	<startNum>1</startNum>	<endNum>6</endNum>	<isEndOfList>true</isEndOfList>	<appInfo>		<productID>000004817554</productID>		<productName><![CDATA[Game Booster Plus]]></productName>		<appId>com.samsung.android.game.gameboosterplus</appId>		<iconImgURL>https://img.samsungapps.com/productNew/000004817554/IconImage_20250226040532193_NEW_WAP_ICON_146_146.png</iconImgURL>		<currencyUnit>Ôé¼</currencyUnit>		<price>0.00</price>		<discountPrice>0.00</discountPrice>		<discountFlag>N</discountFlag>		<versionName><![CDATA[4.1.01]]></versionName>		<versionCode>410100000</versionCode> 		<realContentSize>7540307</realContentSize>		<restrictedAge>4</restrictedAge>		<sellerName><![CDATA[Samsung Electronics Co., Ltd. ]]></sellerName>		<categoryName><![CDATA[gameplugins]]></categoryName>		<averageRating><![CDATA[7]]></averageRating><description><![CDATA[Personnalisation des performances pour les joueurs[Description]Game Booster Plus propose diverses options de personnalisation des performances pour le jeu.Utilisez le mode Automatique pour ajuster les param├¿tres de performance en fonction de la charge de votre batterie ou du niveau de qualit├® s├®lectionn├®.Obtenez des informations sur les performances et des statistiques sur les sessions de jeu pour optimiser votre exp├®rience de jeu.Aucune autre autorisation n├®cessaire.]]></description>		<fromPrepost></fromPrepost>	</appInfo>	<appInfo>		<productID>000004497905</productID>		<productName><![CDATA[Perf Z]]></productName>		<appId>com.samsung.android.perf_z</appId>		<iconImgURL>https://img.samsungapps.com/productNew/000004497905/IconImage_20241115023416118_NEW_WAP_ICON_146_146.png</iconImgURL>		<currencyUnit>Ôé¼</currencyUnit>		<price>0.00</price>		<discountPrice>0.00</discountPrice>		<discountFlag>N</discountFlag>		<versionName><![CDATA[4.1.05]]></versionName>		<versionCode>410500000</versionCode> 		<realContentSize>6008000</realContentSize>		<restrictedAge>4</restrictedAge>		<sellerName><![CDATA[Samsung Electronics Co., Ltd. ]]></sellerName>		<categoryName><![CDATA[gameplugins]]></categoryName>		<averageRating><![CDATA[9]]></averageRating><description><![CDATA[Afficher les indicateurs de performance du syst├¿me[Description]Perf Z vous donne un aper├ºu rapide des performances des jeux et du statut du syst├¿me. Remarque┬á: * Game Plugins doit ├¬tre install├® sur votre appareil. Il peut ├¬tre t├®l├®charg├® depuis le Galaxy Store.* Les donn├®es relatives au syst├¿me et aux performances peuvent ne pas sÔÇÖafficher en temps r├®el pendant le jeu, en fonction des conditions dÔÇÖarri├¿re-plan du syst├¿me.AutorisationsLe plugin Perf Z n├®cessite les autorisations suivantes┬á:- Autorisation dÔÇÖappara├«tre au-dessus dÔÇÖautres applications]]></description>		<fromPrepost></fromPrepost>	</appInfo>	<appInfo>		<productID>000005898735</productID>		<productName><![CDATA[Aim Assist]]></productName>		<appId>com.samsung.android.gamesightplugin</appId>		<iconImgURL>https://img.samsungapps.com/productNew/000005898735/IconImage_20241115033208965_NEW_WAP_ICON_146_146.png</iconImgURL>		<currencyUnit>Ôé¼</currencyUnit>		<price>0.00</price>		<discountPrice>0.00</discountPrice>		<discountFlag>N</discountFlag>		<versionName><![CDATA[1.0.02.5]]></versionName>		<versionCode>100205000</versionCode> 		<realContentSize>1477492</realContentSize>		<restrictedAge>4</restrictedAge>		<sellerName><![CDATA[Samsung Electronics Co., Ltd. ]]></sellerName>		<categoryName><![CDATA[gameplugins]]></categoryName>		<averageRating><![CDATA[9]]></averageRating><description><![CDATA[IU dÔÇÖAim Assist pendant les jeux de tir [Description] Lorsque lÔÇÖutilisateur joue ├á des jeux de tir, le module pr├®sente une IU dÔÇÖaide au tir. LÔÇÖutilisateur peut choisir le style, la couleur et la taille quÔÇÖil pr├®f├¿re pour tirer librement. - N├®cessite une autorisation de superposition sur les autres applications.]]></description>		<fromPrepost></fromPrepost>	</appInfo>	<appInfo>		<productID>000005444584</productID>		<productName><![CDA
+03-10 13:58:59.256 21503 21774 I GameTools: PlugInStubSimpleTask: postExecute : PlugInStubResponse(resultCode=0, resultMsg=Success, startNum=1, endNum=6, appInfoList=[PluginStubAppInfo(productId=000004817554, productName=Game Booster Plus, appId=com.samsung.android.game.gameboosterplus, versionName=4.1.01, versionCode=410100000, realContentSize=7540307), PluginStubAppInfo(productId=000004497905, productName=Perf Z, appId=com.samsung.android.perf_z, versionName=4.1.05, versionCode=410500000, realContentSize=6008000), PluginStubAppInfo(productId=000005898735, productName=Aim Assist, appId=com.samsung.android.gamesightplugin, versionName=1.0.02.5, versionCode=100205000, realContentSize=1477492), PluginStubAppInfo(productId=000005444584, productName=Mode Priorit├®, appId=com.samsung.android.game.immersivemode, versionName=2.0.04, versionCode=200400000, realContentSize=6515049), PluginStubAppInfo(productId=000005138699, productName=Horloge de jeu, appId=com.samsung.android.game.gameclock, versionName=3.0.02, versionCode=300200030, realContentSize=9456721), PluginStubAppInfo(productId=000005138486, productName=Outil de cr├®ation de fichiers GIF, appId=com.samsung.android.game.gifcreator, versionName=2.1.03, versionCode=210300000, realContentSize=9686222)], serverType=PRD)
+03-10 13:58:59.258 21503 21639 I GameTools: GamePlugin: onSuccess::{"appInfoList":[{"appId":"com.samsung.android.game.gameboosterplus","productId":"000004817554","productName":"Game Booster Plus","realContentSize":"7540307","versionCode":"410100000","versionName":"4.1.01"},{"appId":"com.samsung.android.perf_z","productId":"000004497905","productName":"Perf Z","realContentSize":"6008000","versionCode":"410500000","versionName":"4.1.05"},{"appId":"com.samsung.android.gamesightplugin","productId":"000005898735","productName":"Aim Assist","realContentSize":"1477492","versionCode":"100205000","versionName":"1.0.02.5"},{"appId":"com.samsung.android.game.immersivemode","productId":"000005444584","productName":"Mode Priorit├®","realContentSize":"6515049","versionCode":"200400000","versionName":"2.0.04"},{"appId":"com.samsung.android.game.gameclock","productId":"000005138699","productName":"Horloge de jeu","realContentSize":"9456721","versionCode":"300200030","versionName":"3.0.02"},{"appId":"com.samsung.android.game.gifcreator","productId":"000005138486","productName":"Outil de cr├®ation de fichiers GIF","realContentSize":"9686222","versionCode":"210300000","versionName":"2.1.03"}],"endNum":6,"resultCode":0,"resultMsg":"Success","serverType":"PRD","startNum":1}
+03-10 13:58:59.265 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.265   689   689 W keymaster_tee: [WRN]begin req PARAMS: A1 P4 
+03-10 13:58:59.269  1109  1109 I SurfaceFlinger: Layer [WindowToken{7969074 type=2431 android.os.BinderProxy@d4d2047}#69668] hidden!! flag(0)
+03-10 13:58:59.269  1109  1109 I SurfaceFlinger: Layer [3c63fe0 GameBooster ShortcutBar#69669] hidden!! flag(0)
+03-10 13:58:59.269  1109  1109 I SurfaceFlinger: Layer [GameBooster ShortcutBar Helper$_21503#69667] hidden!! flag(0)
+03-10 13:58:59.272  1109  1109 I LayerHistory: GameBooster ShortcutBar Helper$_21503#69667 Max (can't resolve refresh rate)
+03-10 13:58:59.272  1109  1109 I LayerHistory: SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0(BLAST)#69661 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.272  1109  1109 I LayerHistory: Background for SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0#69662 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.272  1109  1109 I LayerHistory: com.supercell.clashroyale/com.supercell.titan.GameApp$_21428#69656 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.272  1109  1109 I SurfaceFlinger: scored - choose 120.00 Hz
+03-10 13:58:59.274  1109  1109 I HWComposer: [4633128672291735937] ActiveConfigToHWC, ID : 0
+03-10 13:58:59.274   987 15506 I display : Set Affinity config for fps(120) : 0, cpuIDs : 255
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 0
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 1
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 2
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 3
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 4
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 5
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 6
+03-10 13:58:59.274   987 15506 I display : Set Affinity CPU ID : 7
+03-10 13:58:59.274   987 15506 I display : Set affinity HWC : 987
+03-10 13:58:59.274   987 15506 I display : CPU set : Cluster(0), min_clock(0)
+03-10 13:58:59.274   987 15506 I display : CPU set : Cluster(1), min_clock(0)
+03-10 13:58:59.274   987 15506 I display : CPU set : Cluster(2), min_clock(0)
+03-10 13:58:59.279  1109  1109 D SurfaceFlinger: Display 4633128672291735937 HWC layers:
+03-10 13:58:59.279  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f67661090 | 0002 | RGBA_8888    |    0.0    0.0  720.0 1600.0 |    0    0 1080 2400 | SurfaceView[com.supercell.clashroyal[...]ercell.titan.GameApp]@0(BLAST)#69661 (78)
+03-10 13:58:59.279  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676d5850 | 0001 | RGBA_8888    |    0.0    0.0 1080.0 2400.0 |    0    0 1080 2400 | GameBooster ShortcutBar Helper$_21503#69667 (1)
+03-10 13:58:59.279  1109  1109 D SurfaceFlinger: 
+03-10 13:58:59.285   987  1066 I display : doDisplayConfigPostProcess needSetActiveConfig is true - mDesiredConfig: 0
+03-10 13:58:59.285   987  1066 I display : setActiveConfig(config=0)
+03-10 13:58:59.285   987  1066 I display : next config(0): width=1080 height=2400 period=8333333 Xdpi=422030 Ydpi=423333 groupId=0
+03-10 13:58:59.285   987  1066 I display : Current VRR MODE is 1
+03-10 13:58:59.285  1109  1207 I VSyncReactor: Current= 60, Period= 120, hwcPeriod= 60
+03-10 13:58:59.289 21428 21428 I cr_WVCFactoryProvider: version=145.0.7632.120 (763212003) minSdkVersion=29 multiprocess=true packageId=2 splits=config.arm64_v8a,config.en,config.fr,config.xxhdpi,install_time_asset_pack
+03-10 13:58:59.293 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.294  1449  1557 D LocalDisplayAdapter: updateActiveModeLocked for d=4633128672291735937, mActiveModeId=1, mActiveSfDisplayMode=DisplayMode{id=0, width=1080, height=2400, xDpi=422.03, yDpi=423.333, peakRefreshRate=120.00001, vsyncRate=120.00001, appVsyncOffsetNanos=0, presentationDeadlineNanos=9333333, supportedHdrTypes=[2, 3, 4], group=0}
+03-10 13:58:59.294  1449  1557 I DisplayDeviceRepository: Display device changed render timings: "├ëcran int├®gr├®", renderFrameRate=120.00001, presentationDeadlineNanos=9333333, appVsyncOffsetNanos=0
+03-10 13:58:59.300 21428 21428 D nativeloader: Load /data/app/~~OGTkGeevezbyqQE7kgzPOg==/com.google.android.webview-EFrjZQEjLbWEz0PF__E_rw==/base.apk!/lib/arm64-v8a/libwebviewchromium.so using class loader ns clns-9 (caller=/data/app/~~OGTkGeevezbyqQE7kgzPOg==/com.google.android.webview-EFrjZQEjLbWEz0PF__E_rw==/base.apk): ok
+03-10 13:58:59.301  1449  1591 D BrightnessThermalClamper: Thermal status observer already started
+03-10 13:58:59.302  1109  1207 I VSyncReactor: Current= 60, Period= 120, hwcPeriod= 120
+03-10 13:58:59.303  1449  3145 D LiftUpHandler: [LTW] Stopped already.
+03-10 13:58:59.305  2012  2012 D DisplayLifecycle: updateDisplay id = 0
+03-10 13:58:59.305  2012  2089 I VRI[ShellDropTarget]@af71e12: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.305  2012  2125 D StackScroller: onDisplayChanged for predraw skip to 2
+03-10 13:58:59.305  1093  1687 D AudioFlinger: setParameters: filtered dev setParameters keyvalue screen_state=on
+03-10 13:58:59.306  2012  2012 I VRI[LockscreenShortcutBlur]@c8176d4: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306  2012  2012 I VRI[NavigationBar0]@f2b9e1f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306   980  1023 D audio_hw_primary: device-adev_set_parameters: enter
+03-10 13:58:59.306  2012  2012 I VRI[EdgeBackGestureHandler0]@578cf07: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306  2012  2012 I VRI[NotificationShade]@d35dc63: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306   980  1023 I audio_hw_primary: device-adev_set_parameters: Screen State = on)
+03-10 13:58:59.306  2012  2012 I VRI[StatusBar]@5df0724: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306  2012  2012 I VRI[Bouncer]@eda095f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306  2012  2012 I VRI[SecondaryHomeHandle0]@cde27f5: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306  2012  2012 I VRI[KeyguardBiometricToastView]@efd4e40: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.306   980  1023 I audio_hw_proxy2: proxy-proxy_set_parameters: set Screen-state 1
+03-10 13:58:59.306   980  1023 D audio_hw_primary: device-adev_set_parameters: param (screen_state=on)
+03-10 13:58:59.306  1449  4117 D WifiDisplayAdapter: isFitToActiveDisplayLocked : false
+03-10 13:58:59.306   980  1023 I audio_hw_primary_odm: odm_adev_set_parameters: enter with key(screen_state=on)
+03-10 13:58:59.306   980  1023 V audio_hw_primary: device-adev_set_parameters: exit (screen_state=on)
+03-10 13:58:59.310   980  1676 I Audio_a2dpsink_hw: adev_set_parameters: kevpairs=[screen_state=on]
+03-10 13:58:59.313  1449  1449 D SGM:GameManager: onDisplayChanged. displyId: 0, state: 2
+03-10 13:58:59.313  1449  1449 D MotionRecognitionService: [DisplayListener] getRefreshRate 120.00001
+03-10 13:58:59.313  1449  1449 D AODManagerService: requestReCalToTSP IsSingleTouchMode = falserequestedReCalToTSP = false / previousDisplayState = ON
+03-10 13:58:59.314  1449  1810 D MotionRecognitionService: Inject RefreshRate: 120
+03-10 13:58:59.314   688  5816 I keystore2: system/security/keystore2/src/security_level.rs:454 - In create_operation. Success to create IKeystoreOperation. 10096, None
+03-10 13:58:59.314  1449  1810 D SensorService: setSContextDataLocked ints length 3 , byte length 8
+03-10 13:58:59.314  1449  1810 D SensorService: setSContextDataLocked 100048c1
+03-10 13:58:59.315  1008  1008 D Sensors : c1 48 00 10 78 00 00 00  
+03-10 13:58:59.315  1008  1008 E Sensors : inject_scontext_data: New ssp_data_injection_fd(44)
+03-10 13:58:59.315  1008  1008 D Sensors : SContext Data Injection return 8
+03-10 13:58:59.318  1449  1790 D SGM:FgCheckThread: onLooperPrepared(), msg: MSG_LCD_ON
+03-10 13:58:59.327  2456  2456 I VRI[RecentsTransitionOverlay]@1f8394b: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.327  2456  2456 I VRI[RecentsActivity]@ca12f04: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.327  2456  2456 I VRI[LauncherActivity]@77cb3a7: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.327  2456 13861 I HoneySpace.Memory-Monitor: current state = 2, didTrim = false
+03-10 13:58:59.328  2456 13861 I HoneySpace.RefreshRateSource: singleFrameMs 8
+03-10 13:58:59.329  4833  4833 I VRI[InputMethod]@da4d746: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.329  9441  9441 I VRI[OnBoardingActivity]@618a197: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.331 13075 13075 I VRI[]@f56ad0a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.332 21217 21217 I VRI[MainActivity]@a0d6e4d: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.334  1449  1557 D RefreshRateModeManager: updateDefaultDisplayToken: android.os.BinderProxy@fab0535, isChanged: false
+03-10 13:58:59.348 21428 21428 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-9 (caller=/data/app/~~OGTkGeevezbyqQE7kgzPOg==/com.google.android.webview-EFrjZQEjLbWEz0PF__E_rw==/base.apk): ok
+03-10 13:58:59.356 17129 17129 I AudioPathManager: loadAudioPath() : loaded audio path is speaker (0)
+03-10 13:58:59.356 17129 17129 I ModelUtil: isHighEndModel() : this model is SM-G991N
+03-10 13:58:59.356 17129 17129 I BoardUtil: isBoardOnSystemLSI() : board is exynos2100
+03-10 13:58:59.356 17129 17129 I DVFSHelper: isNecessaryToBoostCPU() : skip dvfs
+03-10 13:58:59.364 20887 20964 D nativeloader: Load /data/data/com.facebook.orca/lib-compressed/libpapayamerged.so using class loader ns clns-7 (caller=/data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/base.apk): ok
+03-10 13:58:59.370 21428 21842 I chromium: [0310/135859.370232:INFO:android_webview/browser/variations/variations_seed_loader.cc:67] Failed to open file for reading.: No such file or directory (2)
+03-10 13:58:59.374 20887 20964 D nativeloader: Load /data/data/com.facebook.orca/lib-compressed/libmozjpegturbo.so using class loader ns clns-7 (caller=/data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/base.apk): ok
+03-10 13:58:59.375  1449  2998 D MARs:ActiveTrafficFilter: filter : com.samsung.android.game.gamehome(0)
+03-10 13:58:59.375  1449  2998 D FreecessController: com.samsung.android.game.gamehome(10093) is important[8]
+03-10 13:58:59.377 21503 21503 I WindowManager: WindowManagerGlobal#addView, ty=2006, view=android.view.View{dd7514 V.ED..... ........ 0,0-1080,2400}, caller=android.view.WindowManagerImpl.addView:158 Z2.a.a:35 l3.F.b:23 
+03-10 13:58:59.377 21503 21503 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda15@ceeaa79
+03-10 13:58:59.377 21503 21503 I VRI[GameBooster ShortcutBar Helper]@5fdcb75: dispatchDetachedFromWindow
+03-10 13:58:59.377  1449  2725 D CoreBackPreview: Window{1c6f6aa u0 GameBooster ShortcutBar Helper}: Setting back callback null
+03-10 13:58:59.379  1449  2725 D InputTransport: Input channel destroyed: '1c6f6aa', fd=1221
+03-10 13:58:59.379  1449  2725 W InputManager-JNI: Input channel object '1c6f6aa GameBooster ShortcutBar Helper (client)' was disposed without first being removed with the input manager!
+03-10 13:58:59.379  1449  2725 D InputTransport: Input channel destroyed: '1c6f6aa', fd=1229
+03-10 13:58:59.379  1449  2725 V WindowManager: Remove Window{1c6f6aa u0 GameBooster ShortcutBar Helper}: mSurfaceController=Surface(name=GameBooster ShortcutBar Helper$_21503)/@0x838fea4 mAnimatingExit=false mRemoveOnExit=false mHasSurface=true surfaceShowing=true animating=false app-animation=false mDisplayFrozen=false callers=com.android.server.wm.Session.remove:16 android.view.IWindowSession$Stub.onTransact:794 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1541 android.os.Binder.execTransact:1480 <bottom of call stack> 
+03-10 13:58:59.379  1449  2725 I WindowManager: Destroying surface Surface(name=GameBooster ShortcutBar Helper$_21503)/@0x838fea4 called by com.android.server.wm.WindowStateAnimator.destroySurface:11 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:54 com.android.server.wm.WindowState.removeImmediately:43 com.android.server.wm.WindowState.removeIfPossible:638 com.android.server.wm.Session.remove:16 android.view.IWindowSession$Stub.onTransact:794 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1541 
+03-10 13:58:59.381 20887 20964 D nativeloader: Load /data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/lib/arm64/libc++_shared.so using class loader ns clns-7 (caller=/data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/base.apk): ok
+03-10 13:58:59.383 21503 21503 I ViewRootImpl: dVRR is disabled
+03-10 13:58:59.390  1109  3564 I SurfaceFlinger: id=69670 createSurf, flag=84004, WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670
+03-10 13:58:59.393  1449  2725 D InputTransport: Input channel constructed: 'c016409', fd=1221
+03-10 13:58:59.393  1449  2725 D InputTransport: Input channel constructed: 'c016409', fd=1229
+03-10 13:58:59.393  1449  2725 D InputTransport: Input channel constructed: 'c016409', fd=1263
+03-10 13:58:59.394  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665 z=2} 1 children}] reparent to OffscreenRoot
+03-10 13:58:59.394  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665 z=2} 1 children}] RelativeParent to null
+03-10 13:58:59.394  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{1c6f6aa GameBooster ShortcutBar Helper#69666} 1 children}] reparent to OffscreenRoot
+03-10 13:58:59.394  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{1c6f6aa GameBooster ShortcutBar Helper#69666} 1 children}] RelativeParent to null
+03-10 13:58:59.394  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{GameBooster ShortcutBar Helper$_21503#69667} no children}] reparent to OffscreenRoot
+03-10 13:58:59.394  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{GameBooster ShortcutBar Helper$_21503#69667} no children}] RelativeParent to null
+03-10 13:58:59.394  1109  1109 I SurfaceFlinger: [WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670] attach to parent LayerHierarchy{RequestedLayerState{Leaf:18:23#30 parentId=29} 3 children}
+03-10 13:58:59.395  1109  3564 I SurfaceFlinger: id=69671 createSurf, flag=84004, c016409 GameBooster ShortcutBar Helper#69671
+03-10 13:58:59.396  1109  1109 I SurfaceFlinger: id=69665 Removed WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665 (170)
+03-10 13:58:59.396  1109  1109 I SurfaceFlinger: id=69666 Removed 1c6f6aa GameBooster ShortcutBar Helper#69666 (170)
+03-10 13:58:59.396  1109  1109 I SurfaceFlinger: id=69667 Removed GameBooster ShortcutBar Helper$_21503#69667 (170)
+03-10 13:58:59.397  1109  1109 I LayerHistory: SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0(BLAST)#69661 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.397  1109  1109 I LayerHistory: Background for SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0#69662 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.397  1109  1109 I LayerHistory: com.supercell.clashroyale/com.supercell.titan.GameApp$_21428#69656 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.397  1109  1109 I SurfaceFlinger: scored - choose 60.00 Hz
+03-10 13:58:59.397  1109  1109 I HWComposer: [4633128672291735937] ActiveConfigToHWC, ID : 2
+03-10 13:58:59.397 16817 17003 W NaviWarn: StackPtr is not 8-byte aligned.
+03-10 13:58:59.397   987 15506 I display : Set Affinity config for fps(60) : 2, cpuIDs : 255
+03-10 13:58:59.397   987 15506 I display : Set Affinity CPU ID : 0
+03-10 13:58:59.397   987 15506 I display : Set Affinity CPU ID : 1
+03-10 13:58:59.397   987 15506 I display : Set Affinity CPU ID : 2
+03-10 13:58:59.397   987 15506 I display : Set Affinity CPU ID : 3
+03-10 13:58:59.397   987 15506 I display : Set Affinity CPU ID : 4
+03-10 13:58:59.397   987 15506 I display : Set Affinity CPU ID : 5
+03-10 13:58:59.398   987 15506 I display : Set Affinity CPU ID : 6
+03-10 13:58:59.398   987 15506 I display : Set Affinity CPU ID : 7
+03-10 13:58:59.398   987 15506 I display : Set affinity HWC : 987
+03-10 13:58:59.398   987 15506 I display : CPU set : Cluster(0), min_clock(0)
+03-10 13:58:59.398   987 15506 I display : CPU set : Cluster(1), min_clock(0)
+03-10 13:58:59.398   987 15506 I display : CPU set : Cluster(2), min_clock(0)
+03-10 13:58:59.400  1109  1109 D SurfaceFlinger: Display 4633128672291735937 HWC layers:
+03-10 13:58:59.400  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f6765b590 | 0002 | RGBA_8888    |    0.0    0.0  720.0 1600.0 |    0    0 1080 2400 | SurfaceView[com.supercell.clashroyal[...]ercell.titan.GameApp]@0(BLAST)#69661 (85)
+03-10 13:58:59.400  1109  1109 D SurfaceFlinger: 
+03-10 13:58:59.401  1449  2725 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+03-10 13:58:59.401  1109  1109 I SurfaceFlinger: destroyed WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665
+03-10 13:58:59.401  1109  1109 I SurfaceFlinger: destroyed 1c6f6aa GameBooster ShortcutBar Helper#69666
+03-10 13:58:59.401  1109  1109 I SurfaceFlinger: destroyed GameBooster ShortcutBar Helper$_21503#69667
+03-10 13:58:59.401  1109  1109 I SurfaceFlinger: [c016409 GameBooster ShortcutBar Helper#69671] attach to parent LayerHierarchy{RequestedLayerState{WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670 parentId=30} 1 children}
+03-10 13:58:59.402  1449  1557 D LocalDisplayAdapter: updateActiveModeLocked for d=4633128672291735937, mActiveModeId=3, mActiveSfDisplayMode=DisplayMode{id=2, width=1080, height=2400, xDpi=422.03, yDpi=423.333, peakRefreshRate=60.000004, vsyncRate=60.000004, appVsyncOffsetNanos=0, presentationDeadlineNanos=17666666, supportedHdrTypes=[2, 3, 4], group=0}
+03-10 13:58:59.403  1449  1557 I DisplayDeviceRepository: Display device changed render timings: "├ëcran int├®gr├®", renderFrameRate=60.000004, presentationDeadlineNanos=17666666, appVsyncOffsetNanos=0
+03-10 13:58:59.403  1109  1109 I Layer   : id=69665 Destroyed WindowToken{13f0595 type=2006 android.os.BinderProxy@321a14c}#69665
+03-10 13:58:59.403  1109  1109 I Layer   : id=69666 Destroyed 1c6f6aa GameBooster ShortcutBar Helper#69666
+03-10 13:58:59.403  1109  1109 I Layer   : id=69667 Destroyed GameBooster ShortcutBar Helper$_21503#69667
+03-10 13:58:59.403  1449  1591 D BrightnessThermalClamper: Thermal status observer already started
+03-10 13:58:59.404  1093 27447 D AudioFlinger: setParameters: filtered dev setParameters keyvalue screen_state=on
+03-10 13:58:59.404  1449  3145 D LiftUpHandler: [LTW] Stopped already.
+03-10 13:58:59.406   980  1023 D audio_hw_primary: device-adev_set_parameters: enter
+03-10 13:58:59.406   980  1023 I audio_hw_primary: device-adev_set_parameters: Screen State = on)
+03-10 13:58:59.406   980  1023 I audio_hw_proxy2: proxy-proxy_set_parameters: set Screen-state 1
+03-10 13:58:59.406   980  1023 D audio_hw_primary: device-adev_set_parameters: param (screen_state=on)
+03-10 13:58:59.407   980  1023 I audio_hw_primary_odm: odm_adev_set_parameters: enter with key(screen_state=on)
+03-10 13:58:59.407   980  1023 V audio_hw_primary: device-adev_set_parameters: exit (screen_state=on)
+03-10 13:58:59.408  4833  4833 I VRI[InputMethod]@da4d746: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.408   980  1676 I Audio_a2dpsink_hw: adev_set_parameters: kevpairs=[screen_state=on]
+03-10 13:58:59.408  1449  2725 D InputTransport: Input channel destroyed: 'c016409', fd=1263
+03-10 13:58:59.409  1449  1449 D SGM:GameManager: onDisplayChanged. displyId: 0, state: 2
+03-10 13:58:59.409  1449  1790 D SGM:FgCheckThread: onLooperPrepared(), msg: MSG_LCD_ON
+03-10 13:58:59.409  1449  1449 D MotionRecognitionService: [DisplayListener] getRefreshRate 60.000004
+03-10 13:58:59.409  1449  1449 D AODManagerService: requestReCalToTSP IsSingleTouchMode = falserequestedReCalToTSP = false / previousDisplayState = ON
+03-10 13:58:59.409  1449  1810 D MotionRecognitionService: Inject RefreshRate: 60
+03-10 13:58:59.409  1449  1810 D SensorService: setSContextDataLocked ints length 3 , byte length 8
+03-10 13:58:59.409  1449  1810 D SensorService: setSContextDataLocked 100048c1
+03-10 13:58:59.409  1008  1008 D Sensors : c1 48 00 10 3c 00 00 00  
+03-10 13:58:59.409  1008  1008 E Sensors : inject_scontext_data: New ssp_data_injection_fd(44)
+03-10 13:58:59.409  1449  1557 D RefreshRateModeManager: updateDefaultDisplayToken: android.os.BinderProxy@fab0535, isChanged: false
+03-10 13:58:59.410  9441  9441 I VRI[OnBoardingActivity]@618a197: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.410 13075 13075 I VRI[]@f56ad0a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.411 12777 12795 I SamsungAccount: [FamilyGroupProvider] query
+03-10 13:58:59.411  2012  2012 D DisplayLifecycle: updateDisplay id = 0
+03-10 13:58:59.411  1109  1109 I SurfaceFlinger: Layer [WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670] hidden!! flag(0)
+03-10 13:58:59.411  1109  1109 I SurfaceFlinger: Layer [c016409 GameBooster ShortcutBar Helper#69671] hidden!! flag(0)
+03-10 13:58:59.411  2012  2125 D StackScroller: onDisplayChanged for predraw skip to 2
+03-10 13:58:59.412  2456  2456 I VRI[RecentsTransitionOverlay]@1f8394b: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.412  2456  2456 I VRI[RecentsActivity]@ca12f04: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.412  2456  2456 I VRI[LauncherActivity]@77cb3a7: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.412  2456 21123 I HoneySpace.RefreshRateSource: singleFrameMs 16
+03-10 13:58:59.412  2012  2089 I VRI[ShellDropTarget]@af71e12: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.412  2456 21123 I HoneySpace.Memory-Monitor: current state = 2, didTrim = false
+03-10 13:58:59.412  1008  1008 D Sensors : SContext Data Injection return 8
+03-10 13:58:59.413  2012  2012 I VRI[LockscreenShortcutBlur]@c8176d4: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  2012  2012 I VRI[NavigationBar0]@f2b9e1f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  2012  2012 I VRI[EdgeBackGestureHandler0]@578cf07: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  2012  2012 I VRI[NotificationShade]@d35dc63: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  2012  2012 I VRI[StatusBar]@5df0724: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  2012  2012 I VRI[Bouncer]@eda095f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  2012  2012 I VRI[SecondaryHomeHandle0]@cde27f5: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  2012  2012 I VRI[KeyguardBiometricToastView]@efd4e40: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.413  1449  4117 D WifiDisplayAdapter: isFitToActiveDisplayLocked : false
+03-10 13:58:59.413 21217 21217 I VRI[MainActivity]@a0d6e4d: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.416 21428 21428 I cr_LibraryLoader: Successfully loaded native library
+03-10 13:58:59.417 21503 21503 I InsetsController: onStateChanged: host=GameBooster ShortcutBar Helper, from=android.view.ViewRootImpl.setView:1999, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2400), mDisplayCutout=DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=108, center=Point(108, 108)}, RoundedCorner{position=TopRight, radius=108, center=Point(972, 108)}, RoundedCorner{position=BottomRight, radius=108, center=Point(972, 2292)}, RoundedCorner{position=BottomLeft, radius=108, center=Point(108, 2292)}]}  mRoundedCornerFrame=Rect(0, 0 - 0, 0), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 80) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {ab780005 mType=mandatorySystemGestures mFrame=[0,0][1080,116] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,80] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {7fd40001 mType=navigationBars mFrame=[0,2355][1080,2400] mVisible=false mFlags=SUPPRESS_SCRIM mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40004 mType=systemGestures mFrame=[0,0][90,2400] mVisible=true mFlags= mSideHint=LEFT mBoundingRects=null}, InsetsSource: {7fd40005 mType=mandatorySystemGestures mFrame=[0,2304][1080,2400] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40006 mType=tappableElement mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {7fd40024 mType=systemGestures mFrame=[990,0][1080,2400] mVisible=true mFlags= mSideHint=RIGHT mBoundingRects=null} }
+03-10 13:58:59.417 21503 21503 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: synced displayState. AttachInfo displayState=2
+03-10 13:58:59.417 21503 21503 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: setView = android.view.View@dd7514 IsHRR=false TM=true
+03-10 13:58:59.418 21503 21503 E GameTools: ShortcutBarPresenter: DEBUG POINT #1
+03-10 13:58:59.421 12777 12795 I SamsungAccount: [PackageUtils] getStringValueFromMetaData - key : com.samsung.android.samsungaccount.CLIENT_ID, result : 6mztkyy858
+03-10 13:58:59.421   987  1066 I display : doDisplayConfigPostProcess needSetActiveConfig is true - mDesiredConfig: 2
+03-10 13:58:59.421   987  1066 I display : setActiveConfig(config=2)
+03-10 13:58:59.421   987  1066 I display : next config(2): width=1080 height=2400 period=16666666 Xdpi=422030 Ydpi=423333 groupId=0
+03-10 13:58:59.421   987  1066 I display : Current VRR MODE is 1
+03-10 13:58:59.422 20887 20964 W libc    : Access denied finding property "ro.mediatek.platform"
+03-10 13:58:59.422  1109  1207 I VSyncReactor: Current= 120, Period= 60, hwcPeriod= 120
+03-10 13:58:59.422 12777 12795 I SamsungAccount: [AccountManagerUtil] isSamsungAccountSignedIn : true
+03-10 13:58:59.426  1449  1565 W ActivityManager: Stopping service due to app idle: u0a389 -3m10s100ms com.zhiliaoapp.musically/com.ss.android.newmedia.redbadge.RedBadgePushProcessService
+03-10 13:58:59.430  1109  1207 I VSyncReactor: Current= 120, Period= 60, hwcPeriod= 60
+03-10 13:58:59.431 21428 21428 I cr_CachingUmaRecorder: Flushed 20 samples from 20 histograms, 0 samples were dropped.
+03-10 13:58:59.431 20887 20964 D nativeloader: Load /data/data/com.facebook.orca/modules/executorch_0cf3aa005323a8359f67e134ebe557607015f562a7af01efb14ae35fa35e11dd/lib-compressed/arm64-v8a/879726984/asset-libs/libdynamic_executorch.so using class loader ns clns-7 (caller=/data/app/~~ZiAwRZ7xLY5iFZ2WHX80GQ==/com.facebook.orca-iO759bJ5inSf07ID4oOf4A==/base.apk): ok
+03-10 13:58:59.439  1449  1474 I ActivityManager: Killing 16817:com.zhiliaoapp.musically/u0a389 (adj 905): remove task
+03-10 13:58:59.440 21428 21428 I cr_ChildProcLH: ScopedServiceBindingBatch.tryActivate: false
+03-10 13:58:59.441  1275  5179 I CameraService: onUidStateChanged: uid=10389, procState is changed. (10 -> 19)
+03-10 13:58:59.444 21428 21428 I cr_CombinedPProvider: #registerProvider() provider:WV.qk@7839ec5 isPolicyCacheEnabled:false policyProvidersSize:0
+03-10 13:58:59.446 12777 12795 I SamsungAccount: [SignatureInfoDbHelper] searchOnUser(fromDb) - [10/6mztk][sa_apps][64/c67d7] => matched
+03-10 13:58:59.447 21428 21428 I cr_PolicyProvider: #setManagerAndSource() 0
+03-10 13:58:59.449  1449  2725 D CompatChangeReporter: Compat change id reported: 151861875; UID 10296; state: ENABLED
+03-10 13:58:59.449  1449  2725 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 99328, packageName = null, attributionTag = null, token = android.os.Binder@51cbba9, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+03-10 13:58:59.449 21428 21428 I cr_DisplayManager: Is Display Topology available: false
+03-10 13:58:59.451  1449  4801 D CoreBackPreview: Window{3c63fe0 u0 GameBooster ShortcutBar}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@169a5c3, mPriority=0, mIsAnimationCallback=false}
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 373548384ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 398880038ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 409028461ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 428924653ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 442966269ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 460938576ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 373115461ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 398216769ns
+03-10 13:58:59.451 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 408575769ns
+03-10 13:58:59.452 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 428631576ns
+03-10 13:58:59.452 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 443449922ns
+03-10 13:58:59.452 21235 21724 W IPM     : Too many frame times to encode: discarding frame time at 460536961ns
+03-10 13:58:59.454 12777 12795 I SamsungAccount: [FamilyGroupProvider] isNotAllowedApplication ? : false
+03-10 13:58:59.456  1449  4801 V WindowManager: Relayout Window{3c63fe0 u0 GameBooster ShortcutBar}: viewVisibility=0 req=900x534 ty=2431 d0
+03-10 13:58:59.457  1109  3564 I SurfaceFlinger: id=69672 createSurf, flag=44004, GameBooster ShortcutBar$_21503#69672
+03-10 13:58:59.459  1449  4801 D WindowManager: makeSurface duration=2 name=GameBooster ShortcutBar$_21503
+03-10 13:58:59.460  1109  1109 I SurfaceFlinger: [GameBooster ShortcutBar$_21503#69672] attach to parent LayerHierarchy{RequestedLayerState{3c63fe0 GameBooster ShortcutBar#69669 parentId=69668} 1 children}
+03-10 13:58:59.463  1449  4801 V WindowManager: Relayout hash=3c63fe0, pid=21503, syncId=-1: mAttrs={(0,169)(wrapxwrap) gr=TOP START CENTER sim={adjust=pan} layoutInDisplayCutoutMode=always ty=GAME_TOOL_OVERLAY fmt=TRANSLUCENT
+03-10 13:58:59.463  1449  4801 V WindowManager:   fl=1000328
+03-10 13:58:59.463  1449  4801 V WindowManager:   pfl=10000000
+03-10 13:58:59.463  1449  4801 V WindowManager:   bhv=1
+03-10 13:58:59.463  1449  4801 V WindowManager:   fitIgnoreVis
+03-10 13:58:59.463  1449  4801 V WindowManager:   frameRateBoostOnTouch=true
+03-10 13:58:59.463  1449  4801 V WindowManager:   dvrrWindowFrameRateHint=true naviIconColor=0
+03-10 13:58:59.463  1449  4801 V WindowManager:   sfl=80020000}
+03-10 13:58:59.478  2105  2105 D Zygote  : Forked child process 21854
+03-10 13:58:59.479 21503 21503 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GameBooster ShortcutBar]@dbd0a01 mNativeObject= 0xb400007a779725f0 sc.mNativeObject= 0xb4000079a795bd10 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 android.view.Choreographer$CallbackRecord.run:1760 android.view.Choreographer.doCallbacks:1216 android.view.Choreographer.doFrame:1142 android.view.Choreographer$FrameDisplayEventReceiver.run:1707 
+03-10 13:58:59.480 21503 21503 I BLASTBufferQueue_Java: update, w= 900 h= 534 mName = VRI[GameBooster ShortcutBar]@dbd0a01 mNativeObject= 0xb400007a779725f0 sc.mNativeObject= 0xb4000079a795bd10 format= -3 caller= android.graphics.BLASTBufferQueue.<init>:88 android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 
+03-10 13:58:59.480 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: Relayout returned: old=(0,0,1080,2400) new=(0,169,900,703) relayoutAsync=false req=(900,534)0 dur=24 res=0x3 s={true 0xb40000789796a6c0} ch=true seqId=0
+03-10 13:58:59.481 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: performConfigurationChange setNightDimText nightDimLevel=0
+03-10 13:58:59.494 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: Creating new active sync group VRI[GameBooster ShortcutBar]@dbd0a01#3
+03-10 13:58:59.506 21503 21805 I VRI[GameBooster ShortcutBar]@dbd0a01: mWNT: t=0xb400007987993010 mBlastBufferQueue=0xb400007a779725f0 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$11.onFrameDraw:15016 android.view.ThreadedRenderer$1.onFrameDraw:761 <bottom of call stack> 
+03-10 13:58:59.506 21503 21805 I VRI[GameBooster ShortcutBar]@dbd0a01: Setting up sync and frameCommitCallback
+03-10 13:58:59.512 21854 21854 E libc    : SetHeapTaggingLevel: re-enabling tagging after it was disabled is not supported
+03-10 13:58:59.513  1449  1566 W ActivityManager: Slow operation: 64ms so far, now at startProcess: returned from zygote!
+03-10 13:58:59.514  1449  1566 W ActivityManager: Slow operation: 65ms so far, now at startProcess: done updating battery stats
+03-10 13:58:59.515  1449  1566 W ActivityManager: Slow operation: 65ms so far, now at startProcess: building log message
+03-10 13:58:59.515  1449  1566 I ActivityManager: Start proc 21854:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i328 for  {com.supercell.clashroyale/org.chromium.content.app.SandboxedProcessService0:0}
+03-10 13:58:59.515  1449  1566 I DynamicHiddenApp_BGProtectManager: check webview name : com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0check hostingname webview : {com.supercell.clashroyale/org.chromium.content.app.SandboxedProcessService0:0}
+03-10 13:58:59.515  1449  1566 W ActivityManager: Slow operation: 66ms so far, now at startProcess: starting to update pids map
+03-10 13:58:59.516  1449  1566 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating pids map
+03-10 13:58:59.519 21854 21854 I ocessService0:0: Using CollectorTypeCC GC.
+03-10 13:58:59.525 27956 27956 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+03-10 13:58:59.525 27956 27956 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+03-10 13:58:59.538 21854 21854 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+03-10 13:58:59.541 21854 21854 D ActivityThread: setConscryptValidator
+03-10 13:58:59.541 21854 21854 D ActivityThread: setConscryptValidator - put
+03-10 13:58:59.559 21503 21790 I BLASTBufferQueue: [VRI[GameBooster ShortcutBar]@dbd0a01#1](f:0,a:0,s:0) onFrameAvailable the first frame is available
+03-10 13:58:59.559 21503 21790 I VRI[GameBooster ShortcutBar]@dbd0a01: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+03-10 13:58:59.560  1109  2564 I SurfaceFlinger: [GameBooster ShortcutBar$_21503#69672] setTransactionState with the first frame. bufferData(ID: 92354681765895, frameNumber: 1)
+03-10 13:58:59.560 21503 21503 I GameTools: ShortcutBarPresenter: onApplyWindowInsets | displayCutout:DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+03-10 13:58:59.563  1449  1474 D WindowManager: finishDrawingWindow: Window{3c63fe0 u0 GameBooster ShortcutBar} mDrawState=DRAW_PENDING seqId=0
+03-10 13:58:59.564  1449  1558 V WindowManager: performShowLocked: mDrawState=HAS_DRAWN in Window{3c63fe0 u0 GameBooster ShortcutBar}
+03-10 13:58:59.565 21854 21854 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+03-10 13:58:59.565 21854 21854 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+03-10 13:58:59.567 27956 27956 I WindowManager: WindowManagerGlobal#addView, ty=1000, view=android.widget.FrameLayout{6be9f65 V.E...... ......I. 0,0-0,0}, caller=android.view.WindowManagerImpl.addView:158 m26.hkm.b:2 m26.hkt.f:259 
+03-10 13:58:59.568  1449  1474 D CoreBackPreview: Window{c016409 u0 GameBooster ShortcutBar Helper}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@474236e, mPriority=0, mIsAnimationCallback=false}
+03-10 13:58:59.568  1449  2725 V WindowManager: Relayout Window{c016409 u0 GameBooster ShortcutBar Helper}: viewVisibility=0 req=1080x2400 ty=2006 d0
+03-10 13:58:59.568  1109  1142 I SurfaceFlinger: id=69673 createSurf, flag=44004, GameBooster ShortcutBar Helper$_21503#69673
+03-10 13:58:59.569 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.570  1449  2725 D WindowManager: makeSurface duration=2 name=GameBooster ShortcutBar Helper$_21503
+03-10 13:58:59.571   624   624 I lmkd    : 0(delay), 50(swap), 24(freelimit), 0(reentrymode) memory pressure events were skipped after a kill!
+03-10 13:58:59.574 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.574 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.575 27956 27956 I ViewRootImpl: dVRR is disabled
+03-10 13:58:59.575  1449  2725 V WindowManager: Relayout hash=c016409, pid=21503, syncId=-1: mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=SYSTEM_OVERLAY fmt=TRANSLUCENT sysuil=true
+03-10 13:58:59.575  1449  2725 V WindowManager:   fl=1000338
+03-10 13:58:59.575  1449  2725 V WindowManager:   pfl=10000000
+03-10 13:58:59.575  1449  2725 V WindowManager:   bhv=1
+03-10 13:58:59.575  1449  2725 V WindowManager:   fitTypes=2
+03-10 13:58:59.575  1449  2725 V WindowManager:   frameRateBoostOnTouch=true
+03-10 13:58:59.575  1449  2725 V WindowManager:   dvrrWindowFrameRateHint=true naviIconColor=0
+03-10 13:58:59.575  1449  2725 V WindowManager:   sfl=20000}
+03-10 13:58:59.576 27956 31352 D NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::BpCustomFrequencyManager()
+03-10 13:58:59.577  1109  1109 I SurfaceFlinger: [GameBooster ShortcutBar Helper$_21503#69673] attach to parent LayerHierarchy{RequestedLayerState{c016409 GameBooster ShortcutBar Helper#69671 parentId=69670} 1 children}
+03-10 13:58:59.578 21503 21503 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GameBooster ShortcutBar Helper]@e5f9f56 mNativeObject= 0xb400007a77971c90 sc.mNativeObject= 0xb4000079a795b7d0 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 android.view.Choreographer$CallbackRecord.run:1760 android.view.Choreographer.doCallbacks:1216 android.view.Choreographer.doFrame:1142 android.view.Choreographer$FrameDisplayEventReceiver.run:1707 
+03-10 13:58:59.578 21503 21503 I BLASTBufferQueue_Java: update, w= 1080 h= 2400 mName = VRI[GameBooster ShortcutBar Helper]@e5f9f56 mNativeObject= 0xb400007a77971c90 sc.mNativeObject= 0xb4000079a795b7d0 format= -3 caller= android.graphics.BLASTBufferQueue.<init>:88 android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 
+03-10 13:58:59.578 21503 21503 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: Relayout returned: old=(0,0,1080,2400) new=(0,0,1080,2400) relayoutAsync=false req=(1080,2400)0 dur=8 res=0x3 s={true 0xb4000078979684b0} ch=true seqId=0
+03-10 13:58:59.580 21854 21854 I cr_WebViewApkApp: version=145.0.7632.120 (763212003) minSdkVersion=29 processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 splits=<none>
+03-10 13:58:59.581  1449  4801 I ActivityManager: Changes in 99328 19 to 3, 0 to 56
+03-10 13:58:59.582  1109  1142 I SurfaceFlinger: id=69674 createSurf, flag=84004, 3dbfca5 com.google.android.gms#69674
+03-10 13:58:59.585  1449  1474 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+03-10 13:58:59.585  1449  1474 D InputTransport: Input channel constructed: '3dbfca5', fd=1264
+03-10 13:58:59.585  1449  1474 D InputTransport: Input channel constructed: '3dbfca5', fd=1272
+03-10 13:58:59.586  1449  1474 D InputTransport: Input channel constructed: '3dbfca5', fd=1274
+03-10 13:58:59.586  1449  1474 D InputTransport: Input channel destroyed: '3dbfca5', fd=1274
+03-10 13:58:59.587 21854 21854 I cr_ChildProcessService: Creating new ChildProcessService pid=21854
+03-10 13:58:59.587 27956 27956 D InputTransport: Input channel constructed: '3dbfca5', fd=428
+03-10 13:58:59.588 27956 27956 I InsetsController: onStateChanged: host=, from=android.view.ViewRootImpl.setView:1999, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2400), mDisplayCutout=DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=108, center=Point(108, 108)}, RoundedCorner{position=TopRight, radius=108, center=Point(972, 108)}, RoundedCorner{position=BottomRight, radius=108, center=Point(972, 2292)}, RoundedCorner{position=BottomLeft, radius=108, center=Point(108, 2292)}]}  mRoundedCornerFrame=Rect(0, 0 - 1080, 2400), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 80) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {ab780000 mType=statusBars mFrame=[0,0][1080,80] mVisible=false mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {ab780005 mType=mandatorySystemGestures mFrame=[0,0][1080,116] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {ab780006 mType=tappableElement mFrame=[0,0][1080,80] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,80] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {7fd40001 mType=navigationBars mFrame=[0,2355][1080,2400] mVisible=false mFlags=SUPPRESS_SCRIM mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40004 mType=systemGestures mFrame=[0,0][90,2400] mVisible=true mFlags= mSideHint=LEFT mBoundingRects=null}, InsetsSource: {7fd40005 mType=mandatorySystemGestures mFrame=[0,2304][1080,2400] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40006 mType=tappableElement mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {7fd40024 mType=systemGestures mFrame=[990,0][1080,2400] mVisible=true mFlags= mSideHint=RIGHT mBoundingRects=null} }
+03-10 13:58:59.588 27956 27956 I VRI[]@d8d43a: synced displayState. AttachInfo displayState=2
+03-10 13:58:59.589 27956 27956 I VRI[]@d8d43a: setView = android.widget.FrameLayout@6be9f65 IsHRR=false TM=true
+03-10 13:58:59.590 21428 21428 I cr_CombinedPProvider: #linkNativeInternal() 1
+03-10 13:58:59.592 21503 21503 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: performConfigurationChange setNightDimText nightDimLevel=0
+03-10 13:58:59.594  1109  1109 I SurfaceFlinger: Layer [GameBooster ShortcutBar$_21503#69672] hidden!! flag(0)
+03-10 13:58:59.594  1109  1109 I SurfaceFlinger: [3dbfca5 com.google.android.gms#69674] attach to parent LayerHierarchy{RequestedLayerState{811731c com.supercell.clashroyale/com.supercell.titan.GameApp#69655 parentId=69645} 3 children}
+03-10 13:58:59.597 21428 21428 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+03-10 13:58:59.598 21428 21428 I cr_PolicyProvider: #notifySettingsAvailable() 0
+03-10 13:58:59.598 21428 21428 I cr_CombinedPProvider: #onSettingsAvailable() 0
+03-10 13:58:59.598 21428 21428 I cr_CombinedPProvider: #flushPolicies()
+03-10 13:58:59.599  1109  1109 D SurfaceFlinger: Display 4633128672291735937 HWC layers:
+03-10 13:58:59.599  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676e7ad0 | 0002 | RGBA_8888    |    0.0    0.0  720.0 1600.0 |    0    0 1080 2400 | SurfaceView[com.supercell.clashroyal[...]ercell.titan.GameApp]@0(BLAST)#69661 (96)
+03-10 13:58:59.599  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676d3390 | 0001 | RGBA_8888    |    0.0    0.0  900.0  534.0 |    0  169  900  703 | GameBooster ShortcutBar$_21503#69672 (1)
+03-10 13:58:59.599  1109  1109 D SurfaceFlinger: 
+03-10 13:58:59.602 21503 21503 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: Creating new active sync group VRI[GameBooster ShortcutBar Helper]@e5f9f56#5
+03-10 13:58:59.609  1449  4117 W system_server: Large reply transaction of 323288 bytes, interface descriptor android.content.pm.IPackageManager, code 3
+03-10 13:58:59.610  1109  1109 I SurfaceFlinger: Layer [3dbfca5 com.google.android.gms#69674] hidden!! flag(4096)
+03-10 13:58:59.613 21503 21806 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: mWNT: t=0xb4000079879a6950 mBlastBufferQueue=0xb400007a77971c90 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$11.onFrameDraw:15016 android.view.ThreadedRenderer$1.onFrameDraw:761 <bottom of call stack> 
+03-10 13:58:59.613 21503 21806 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: Setting up sync and frameCommitCallback
+03-10 13:58:59.627 21503 21790 I BLASTBufferQueue: [VRI[GameBooster ShortcutBar Helper]@e5f9f56#2](f:0,a:0,s:0) onFrameAvailable the first frame is available
+03-10 13:58:59.628 21503 21790 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+03-10 13:58:59.628  1109  1142 I SurfaceFlinger: [GameBooster ShortcutBar Helper$_21503#69673] setTransactionState with the first frame. bufferData(ID: 92354681765896, frameNumber: 1)
+03-10 13:58:59.637  1449  2725 D WindowManager: finishDrawingWindow: Window{c016409 u0 GameBooster ShortcutBar Helper} mDrawState=DRAW_PENDING seqId=0
+03-10 13:58:59.637 21503 21503 I GameTools: HoneyPlayContext: onDisplayChanged: 0
+03-10 13:58:59.637 21503 21503 I GameTools: HoneyPlayContext: DEFAULT_DISPLAY changed
+03-10 13:58:59.638 21503 21503 I GameTools: HoneyPlayContext: DisplayInfo(width=1080, height=2400, rotation=0, density=3.0, densityDPI=480, dpRes=(360, 800))
+03-10 13:58:59.638 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.638  1449  1558 V WindowManager: performShowLocked: mDrawState=HAS_DRAWN in Window{c016409 u0 GameBooster ShortcutBar Helper}
+03-10 13:58:59.642 21503 21503 I GameTools: HoneyPlayContext: onDisplayChanged: 0
+03-10 13:58:59.642 21503 21503 I GameTools: HoneyPlayContext: DEFAULT_DISPLAY changed
+03-10 13:58:59.642 21503 21503 I GameTools: HoneyPlayContext: DisplayInfo(width=1080, height=2400, rotation=0, density=3.0, densityDPI=480, dpRes=(360, 800))
+03-10 13:58:59.642 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.645 21503 21503 I GameTools: ShortcutBarPresenter: updateMenuLayout
+03-10 13:58:59.645 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: handleResized, frames=ClientWindowFrames{frame=[0,169][900,703] display=[-100000,-100000][100000,100000] parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false displayChanged=false compatScaleChanged=false dragResizingChanged=false
+03-10 13:58:59.645 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: handleResized mSyncSeqId = 0
+03-10 13:58:59.648  1449  4117 V WindowManager: Relayout Window{3c63fe0 u0 GameBooster ShortcutBar}: viewVisibility=0 req=900x534 ty=2431 d0
+03-10 13:58:59.650  1449  4117 V WindowManager: Relayout hash=3c63fe0, pid=0, syncId=-1: mAttrs={(0,169)(wrapxwrap) gr=TOP START CENTER sim={adjust=pan} layoutInDisplayCutoutMode=always ty=GAME_TOOL_OVERLAY fmt=TRANSLUCENT
+03-10 13:58:59.650  1449  4117 V WindowManager:   fl=1000328
+03-10 13:58:59.650  1449  4117 V WindowManager:   pfl=10000000
+03-10 13:58:59.650  1449  4117 V WindowManager:   bhv=1
+03-10 13:58:59.650  1449  4117 V WindowManager:   fitIgnoreVis
+03-10 13:58:59.650  1449  4117 V WindowManager:   frameRateBoostOnTouch=true
+03-10 13:58:59.650  1449  4117 V WindowManager:   dvrrWindowFrameRateHint=true naviIconColor=0
+03-10 13:58:59.650  1449  4117 V WindowManager:   sfl=80020000}
+03-10 13:58:59.652 21503 21503 I BLASTBufferQueue_Java: update, w= 900 h= 534 mName = VRI[GameBooster ShortcutBar]@dbd0a01 mNativeObject= 0xb400007a779725f0 sc.mNativeObject= 0xb4000079a795bd10 format= -3 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3386 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 
+03-10 13:58:59.652 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: Relayout returned: old=(0,169,900,703) new=(0,169,900,703) relayoutAsync=true req=(900,534)0 dur=5 res=0x0 s={true 0xb40000789796a6c0} ch=false seqId=0
+03-10 13:58:59.653 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: Creating new active sync group VRI[GameBooster ShortcutBar]@dbd0a01#7
+03-10 13:58:59.654 21503 21805 I VRI[GameBooster ShortcutBar]@dbd0a01: mWNT: t=0xb4000079879a7050 mBlastBufferQueue=0xb400007a779725f0 fn= 2 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$11.onFrameDraw:15016 android.view.ThreadedRenderer$1.onFrameDraw:761 <bottom of call stack> 
+03-10 13:58:59.654 21503 21805 I VRI[GameBooster ShortcutBar]@dbd0a01: Setting up sync and frameCommitCallback
+03-10 13:58:59.656 21727 21727 W [SAUI]  : InstallReferrerDBHelper :: db=exist, table=exist, db open=true
+03-10 13:58:59.661  1109  1109 I SurfaceFlinger: Layer [GameBooster ShortcutBar Helper$_21503#69673] hidden!! flag(0)
+03-10 13:58:59.661 21727 21867 I [SAUI]  : Start init Smp
+03-10 13:58:59.663  1109  1109 I LayerHistory: GameBooster ShortcutBar Helper$_21503#69673 Max (can't resolve refresh rate)
+03-10 13:58:59.663  1109  1109 I LayerHistory: GameBooster ShortcutBar$_21503#69672 Max (can't resolve refresh rate)
+03-10 13:58:59.663  1109  1109 I LayerHistory: SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0(BLAST)#69661 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.663  1109  1109 I LayerHistory: Background for SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0#69662 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.663  1109  1109 I LayerHistory: com.supercell.clashroyale/com.supercell.titan.GameApp$_21428#69656 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.663  1109  1109 I SurfaceFlinger: Weight ignores GameBooster ShortcutBar$_21503#69672 (type=Max, weight=0.19, seamlessness=Default) 0.00 Hz's 96.00 Hz
+03-10 13:58:59.663  1109  1109 I SurfaceFlinger: Weight ignores GameBooster ShortcutBar$_21503#69672 (type=Max, weight=0.19, seamlessness=Default) 0.00 Hz's 120.00 Hz
+03-10 13:58:59.663  1109  1109 I SurfaceFlinger: scored - choose 120.00 Hz
+03-10 13:58:59.663 21727 21867 I SmpLog  : [SMP] init. D:false O:INTEGRATED_BASED S:true M:false P:FCM_ONLY_MODE A:a
+03-10 13:58:59.664  1109  1109 I HWComposer: [4633128672291735937] ActiveConfigToHWC, ID : 0
+03-10 13:58:59.664   987 15506 I display : Set Affinity config for fps(120) : 0, cpuIDs : 255
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 0
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 1
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 2
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 3
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 4
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 5
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 6
+03-10 13:58:59.664   987 15506 I display : Set Affinity CPU ID : 7
+03-10 13:58:59.664   987 15506 I display : Set affinity HWC : 987
+03-10 13:58:59.665   987 15506 I display : CPU set : Cluster(0), min_clock(0)
+03-10 13:58:59.665   987 15506 I display : CPU set : Cluster(1), min_clock(0)
+03-10 13:58:59.665   987 15506 I display : CPU set : Cluster(2), min_clock(0)
+03-10 13:58:59.668 21503 21790 I VRI[GameBooster ShortcutBar]@dbd0a01: Received frameCommittedCallback lastAttemptedDrawFrameNum=2 didProduceBuffer=true
+03-10 13:58:59.669 21503 21503 I GameTools: ShortcutBarPresenter: onSystemVisibilityChange: 2
+03-10 13:58:59.669  1449  2725 D WindowManager: finishDrawingWindow: Window{3c63fe0 u0 GameBooster ShortcutBar} mDrawState=HAS_DRAWN seqId=0
+03-10 13:58:59.669 21503 21503 I WindowManager: WindowManagerGlobal#removeView, ty=2006, view=android.view.View{dd7514 V.ED..... ........ 0,0-1080,2400}, caller=android.view.WindowManagerGlobal.removeView:626 android.view.WindowManagerImpl.removeView:211 Z2.a.b:16 
+03-10 13:58:59.669  1109  1109 D SurfaceFlinger: Display 4633128672291735937 HWC layers:
+03-10 13:58:59.669  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676e7ad0 | 0002 | RGBA_8888    |    0.0    0.0  720.0 1600.0 |    0    0 1080 2400 | SurfaceView[com.supercell.clashroyal[...]ercell.titan.GameApp]@0(BLAST)#69661 (100)
+03-10 13:58:59.669  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676d3390 | 0001 | RGBA_8888    |    0.0    0.0  900.0  534.0 |    0  169  900  703 | GameBooster ShortcutBar$_21503#69672 (1)
+03-10 13:58:59.669  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676375d0 | 0001 | RGBA_8888    |    0.0    0.0 1080.0 2400.0 |    0    0 1080 2400 | GameBooster ShortcutBar Helper$_21503#69673 (1)
+03-10 13:58:59.669  1109  1109 D SurfaceFlinger: 
+03-10 13:58:59.670 21503 21636 W .game.gametools: ClassLoaderContext shared library size mismatch. Expected=4, found=0 (PCL[]{PCL[/system/framework/org.apache.http.legacy.jar*3637333363]#PCL[/system_ext/framework/androidx.window.extensions.jar*393752484]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3240773605]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*2921093691]} | PCL[];PCL[])
+03-10 13:58:59.673 21503 21503 I WindowManager: WindowManagerGlobal#addView, ty=2006, view=android.view.View{dd7514 V.ED..... ........ 0,0-1080,2400}, caller=android.view.WindowManagerImpl.addView:158 Z2.a.a:35 l3.F.b:23 
+03-10 13:58:59.674 21503 21503 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda15@5f0505c
+03-10 13:58:59.674 21503 21503 I VRI[GameBooster ShortcutBar Helper]@e5f9f56: dispatchDetachedFromWindow
+03-10 13:58:59.674  1449  2725 D InputTransport: Input channel destroyed: 'c016409', fd=1221
+03-10 13:58:59.674  1449  2725 W InputManager-JNI: Input channel object 'c016409 GameBooster ShortcutBar Helper (client)' was disposed without first being removed with the input manager!
+03-10 13:58:59.674  1449  2725 D InputTransport: Input channel destroyed: 'c016409', fd=1229
+03-10 13:58:59.675  1449  2725 V WindowManager: Remove Window{c016409 u0 GameBooster ShortcutBar Helper}: mSurfaceController=Surface(name=GameBooster ShortcutBar Helper$_21503)/@0x66441e mAnimatingExit=false mRemoveOnExit=false mHasSurface=true surfaceShowing=true animating=false app-animation=false mDisplayFrozen=false callers=com.android.server.wm.Session.remove:16 android.view.IWindowSession$Stub.onTransact:794 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1541 android.os.Binder.execTransact:1480 <bottom of call stack> 
+03-10 13:58:59.675  1449  2725 I WindowManager: Destroying surface Surface(name=GameBooster ShortcutBar Helper$_21503)/@0x66441e called by com.android.server.wm.WindowStateAnimator.destroySurface:11 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:54 com.android.server.wm.WindowState.removeImmediately:43 com.android.server.wm.WindowState.removeIfPossible:638 com.android.server.wm.Session.remove:16 android.view.IWindowSession$Stub.onTransact:794 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1541 
+03-10 13:58:59.676   987  1066 I display : doDisplayConfigPostProcess needSetActiveConfig is true - mDesiredConfig: 0
+03-10 13:58:59.676   987  1066 I display : setActiveConfig(config=0)
+03-10 13:58:59.676   987  1066 I display : next config(0): width=1080 height=2400 period=8333333 Xdpi=422030 Ydpi=423333 groupId=0
+03-10 13:58:59.676   987  1066 I display : Current VRR MODE is 1
+03-10 13:58:59.677  1109  1207 I VSyncReactor: Current= 60, Period= 120, hwcPeriod= 60
+03-10 13:58:59.677  1449  1474 W WindowManager: Failed looking up window session=Session{43eb9a2 21503:u0a10090} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:1 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:15 android.view.IWindowSession$Stub.onTransact:1434 
+03-10 13:58:59.677  1449  1474 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.samsung.android.game.gametools
+03-10 13:58:59.680 21503 21503 I ViewRootImpl: dVRR is disabled
+03-10 13:58:59.686  1449  1557 D LocalDisplayAdapter: updateActiveModeLocked for d=4633128672291735937, mActiveModeId=1, mActiveSfDisplayMode=DisplayMode{id=0, width=1080, height=2400, xDpi=422.03, yDpi=423.333, peakRefreshRate=120.00001, vsyncRate=120.00001, appVsyncOffsetNanos=0, presentationDeadlineNanos=9333333, supportedHdrTypes=[2, 3, 4], group=0}
+03-10 13:58:59.687  1449  1557 I DisplayDeviceRepository: Display device changed render timings: "├ëcran int├®gr├®", renderFrameRate=120.00001, presentationDeadlineNanos=9333333, appVsyncOffsetNanos=0
+03-10 13:58:59.688  1449  1591 D BrightnessThermalClamper: Thermal status observer already started
+03-10 13:58:59.689  1093  1687 D AudioFlinger: setParameters: filtered dev setParameters keyvalue screen_state=on
+03-10 13:58:59.689  1449  1449 D SGM:GameManager: onDisplayChanged. displyId: 0, state: 2
+03-10 13:58:59.689   980  1023 D audio_hw_primary: device-adev_set_parameters: enter
+03-10 13:58:59.689   980  1023 I audio_hw_primary: device-adev_set_parameters: Screen State = on)
+03-10 13:58:59.689  1449  1449 D MotionRecognitionService: [DisplayListener] getRefreshRate 120.00001
+03-10 13:58:59.689  1449  1449 D AODManagerService: requestReCalToTSP IsSingleTouchMode = falserequestedReCalToTSP = false / previousDisplayState = ON
+03-10 13:58:59.689  1449  1810 D MotionRecognitionService: Inject RefreshRate: 120
+03-10 13:58:59.689   980  1023 I audio_hw_proxy2: proxy-proxy_set_parameters: set Screen-state 1
+03-10 13:58:59.689   980  1023 D audio_hw_primary: device-adev_set_parameters: param (screen_state=on)
+03-10 13:58:59.689   980  1023 I audio_hw_primary_odm: odm_adev_set_parameters: enter with key(screen_state=on)
+03-10 13:58:59.689   980  1023 V audio_hw_primary: device-adev_set_parameters: exit (screen_state=on)
+03-10 13:58:59.689  1449  3145 D LiftUpHandler: [LTW] Stopped already.
+03-10 13:58:59.689   980  1676 I Audio_a2dpsink_hw: adev_set_parameters: kevpairs=[screen_state=on]
+03-10 13:58:59.689  1449  1810 D SensorService: setSContextDataLocked ints length 3 , byte length 8
+03-10 13:58:59.689  1449  1810 D SensorService: setSContextDataLocked 100048c1
+03-10 13:58:59.690  1008  1008 D Sensors : c1 48 00 10 78 00 00 00  
+03-10 13:58:59.690  1008  1008 E Sensors : inject_scontext_data: New ssp_data_injection_fd(44)
+03-10 13:58:59.690  1449  1790 D SGM:FgCheckThread: onLooperPrepared(), msg: MSG_LCD_ON
+03-10 13:58:59.690  1449  1557 D RefreshRateModeManager: updateDefaultDisplayToken: android.os.BinderProxy@fab0535, isChanged: false
+03-10 13:58:59.691  2456  2456 I VRI[RecentsTransitionOverlay]@1f8394b: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.691  2456  2456 I VRI[RecentsActivity]@ca12f04: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.691  2456  2456 I VRI[LauncherActivity]@77cb3a7: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.692 13075 13075 I VRI[]@f56ad0a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.692  2456 15841 I HoneySpace.RefreshRateSource: singleFrameMs 8
+03-10 13:58:59.692  2456 15841 I HoneySpace.Memory-Monitor: current state = 2, didTrim = false
+03-10 13:58:59.693  9441  9441 I VRI[OnBoardingActivity]@618a197: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.693  4833  4833 I VRI[InputMethod]@da4d746: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.693  1109  1207 I VSyncReactor: Current= 60, Period= 120, hwcPeriod= 120
+03-10 13:58:59.693  1008  1008 D Sensors : SContext Data Injection return 8
+03-10 13:58:59.694  2012  2089 I VRI[ShellDropTarget]@af71e12: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.694  2012  2125 D StackScroller: onDisplayChanged for predraw skip to 2
+03-10 13:58:59.694  1449  4447 D WifiDisplayAdapter: isFitToActiveDisplayLocked : false
+03-10 13:58:59.694  2012  2012 D DisplayLifecycle: updateDisplay id = 0
+03-10 13:58:59.695 21217 21217 I VRI[MainActivity]@a0d6e4d: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.696 21727 21875 I SmpLog  : [SMP] Test mode: false, v:3.3.12.0, com.sec.android.app.samsungapps
+03-10 13:58:59.697  2012  2012 I VRI[LockscreenShortcutBlur]@c8176d4: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.697  2012  2012 I VRI[NavigationBar0]@f2b9e1f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.697  2012  2012 I VRI[EdgeBackGestureHandler0]@578cf07: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.697  2012  2012 I VRI[NotificationShade]@d35dc63: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.697  2012  2012 I VRI[StatusBar]@5df0724: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.697  2012  2012 I VRI[Bouncer]@eda095f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.697  2012  2012 I VRI[SecondaryHomeHandle0]@cde27f5: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.697  2012  2012 I VRI[KeyguardBiometricToastView]@efd4e40: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.702  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{c016409 GameBooster ShortcutBar Helper#69671} 1 children}] reparent to OffscreenRoot
+03-10 13:58:59.702  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{c016409 GameBooster ShortcutBar Helper#69671} 1 children}] RelativeParent to null
+03-10 13:58:59.702  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670 z=2} no children}] reparent to OffscreenRoot
+03-10 13:58:59.702  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670 z=2} no children}] RelativeParent to null
+03-10 13:58:59.702  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{GameBooster ShortcutBar Helper$_21503#69673} no children}] reparent to OffscreenRoot
+03-10 13:58:59.702  1109  1109 I SurfaceFlinger: [LayerHierarchy{RequestedLayerState{GameBooster ShortcutBar Helper$_21503#69673} no children}] RelativeParent to null
+03-10 13:58:59.703 21503 21636 I ApplicationPackageManager: package : com.sec.android.app.clockpackage, useAppIconResources : true
+03-10 13:58:59.703 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.704  1109  1109 I SurfaceFlinger: id=69670 Removed WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670 (170)
+03-10 13:58:59.704  1109  1109 I SurfaceFlinger: id=69671 Removed c016409 GameBooster ShortcutBar Helper#69671 (170)
+03-10 13:58:59.704  1109  1109 I SurfaceFlinger: id=69673 Removed GameBooster ShortcutBar Helper$_21503#69673 (170)
+03-10 13:58:59.704 21727 21867 I SmpLog  : [SMP] set guid
+03-10 13:58:59.704  1109  1109 I LayerHistory: GameBooster ShortcutBar$_21503#69672 Max (can't resolve refresh rate)
+03-10 13:58:59.705  1109  1109 I LayerHistory: SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0(BLAST)#69661 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.705  1109  1109 I LayerHistory: Background for SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0#69662 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.705  1109  1109 I LayerHistory: com.supercell.clashroyale/com.supercell.titan.GameApp$_21428#69656 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.705  1109  1109 I SurfaceFlinger: Weight ignores GameBooster ShortcutBar$_21503#69672 (type=Max, weight=0.19, seamlessness=Default) 0.00 Hz's 96.00 Hz
+03-10 13:58:59.705  1109  1109 I SurfaceFlinger: Weight ignores GameBooster ShortcutBar$_21503#69672 (type=Max, weight=0.19, seamlessness=Default) 0.00 Hz's 120.00 Hz
+03-10 13:58:59.705  1109  1109 I SurfaceFlinger: scored - choose 60.00 Hz
+03-10 13:58:59.705 21727 21875 I SmpLog  : [SMP] ptype:fcm, token:...ZkUBR (163), D:false, O:INTEGRATED_BASED, S:false, M:false, P:FCM_ONLY_MODE
+03-10 13:58:59.705  1109  1109 I HWComposer: [4633128672291735937] ActiveConfigToHWC, ID : 2
+03-10 13:58:59.705   987 15506 I display : Set Affinity config for fps(60) : 2, cpuIDs : 255
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 0
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 1
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 2
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 3
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 4
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 5
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 6
+03-10 13:58:59.705   987 15506 I display : Set Affinity CPU ID : 7
+03-10 13:58:59.705   987 15506 I display : Set affinity HWC : 987
+03-10 13:58:59.706   987 15506 I display : CPU set : Cluster(0), min_clock(0)
+03-10 13:58:59.706   987 15506 I display : CPU set : Cluster(1), min_clock(0)
+03-10 13:58:59.706   987 15506 I display : CPU set : Cluster(2), min_clock(0)
+03-10 13:58:59.708  1109  1109 D SurfaceFlinger: Display 4633128672291735937 HWC layers:
+03-10 13:58:59.708  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f6765b590 | 0002 | RGBA_8888    |    0.0    0.0  720.0 1600.0 |    0    0 1080 2400 | SurfaceView[com.supercell.clashroyal[...]ercell.titan.GameApp]@0(BLAST)#69661 (101)
+03-10 13:58:59.708  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f67690110 | 0001 | RGBA_8888    |    0.0    0.0  900.0  534.0 |    0  169  900  703 | GameBooster ShortcutBar$_21503#69672 (2)
+03-10 13:58:59.708  1109  1109 D SurfaceFlinger: 
+03-10 13:58:59.710   987  1066 I display : doDisplayConfigPostProcess needSetActiveConfig is true - mDesiredConfig: 2
+03-10 13:58:59.710   987  1066 I display : setActiveConfig(config=2)
+03-10 13:58:59.710   987  1066 I display : next config(2): width=1080 height=2400 period=16666666 Xdpi=422030 Ydpi=423333 groupId=0
+03-10 13:58:59.710   987  1066 I display : Current VRR MODE is 1
+03-10 13:58:59.710  1109  1109 I SurfaceFlinger: destroyed c016409 GameBooster ShortcutBar Helper#69671
+03-10 13:58:59.710  1109  1207 I VSyncReactor: Current= 120, Period= 60, hwcPeriod= 120
+03-10 13:58:59.710  1109  1109 I SurfaceFlinger: destroyed WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670
+03-10 13:58:59.710  1109  1109 I SurfaceFlinger: destroyed GameBooster ShortcutBar Helper$_21503#69673
+03-10 13:58:59.711  1449  1557 D LocalDisplayAdapter: updateActiveModeLocked for d=4633128672291735937, mActiveModeId=3, mActiveSfDisplayMode=DisplayMode{id=2, width=1080, height=2400, xDpi=422.03, yDpi=423.333, peakRefreshRate=60.000004, vsyncRate=60.000004, appVsyncOffsetNanos=0, presentationDeadlineNanos=17666666, supportedHdrTypes=[2, 3, 4], group=0}
+03-10 13:58:59.712  1449  1557 I DisplayDeviceRepository: Display device changed render timings: "├ëcran int├®gr├®", renderFrameRate=60.000004, presentationDeadlineNanos=17666666, appVsyncOffsetNanos=0
+03-10 13:58:59.712  1109  1109 I Layer   : id=69671 Destroyed c016409 GameBooster ShortcutBar Helper#69671
+03-10 13:58:59.712  1109  1109 I Layer   : id=69670 Destroyed WindowToken{8596110 type=2006 android.os.BinderProxy@864a1d3}#69670
+03-10 13:58:59.712  1109  1109 I Layer   : id=69673 Destroyed GameBooster ShortcutBar Helper$_21503#69673
+03-10 13:58:59.713  1449  1591 D BrightnessThermalClamper: Thermal status observer already started
+03-10 13:58:59.713  1449  3145 D LiftUpHandler: [LTW] Stopped already.
+03-10 13:58:59.714  1449  1449 D SGM:GameManager: onDisplayChanged. displyId: 0, state: 2
+03-10 13:58:59.714  1449  1790 D SGM:FgCheckThread: onLooperPrepared(), msg: MSG_LCD_ON
+03-10 13:58:59.714  1449  1449 D MotionRecognitionService: [DisplayListener] getRefreshRate 60.000004
+03-10 13:58:59.714  1449  1449 D AODManagerService: requestReCalToTSP IsSingleTouchMode = falserequestedReCalToTSP = false / previousDisplayState = ON
+03-10 13:58:59.714  1093  1687 D AudioFlinger: setParameters: filtered dev setParameters keyvalue screen_state=on
+03-10 13:58:59.715  1449  1810 D MotionRecognitionService: Inject RefreshRate: 60
+03-10 13:58:59.715  1449  1810 D SensorService: setSContextDataLocked ints length 3 , byte length 8
+03-10 13:58:59.715  1449  1810 D SensorService: setSContextDataLocked 100048c1
+03-10 13:58:59.716  1008  1008 D Sensors : c1 48 00 10 3c 00 00 00  
+03-10 13:58:59.716  1008  1008 E Sensors : inject_scontext_data: New ssp_data_injection_fd(44)
+03-10 13:58:59.716 13075 13075 I VRI[]@f56ad0a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.716   980  1023 D audio_hw_primary: device-adev_set_parameters: enter
+03-10 13:58:59.716   980  1023 I audio_hw_primary: device-adev_set_parameters: Screen State = on)
+03-10 13:58:59.716  2456  2456 I VRI[RecentsTransitionOverlay]@1f8394b: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.716  9441  9441 I VRI[OnBoardingActivity]@618a197: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.716  2456 13861 I HoneySpace.RefreshRateSource: singleFrameMs 16
+03-10 13:58:59.716  2456 13861 I HoneySpace.Memory-Monitor: current state = 2, didTrim = false
+03-10 13:58:59.716  2456  2456 I VRI[RecentsActivity]@ca12f04: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.716   980  1023 I audio_hw_proxy2: proxy-proxy_set_parameters: set Screen-state 1
+03-10 13:58:59.716  2456  2456 I VRI[LauncherActivity]@77cb3a7: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.716   980  1023 D audio_hw_primary: device-adev_set_parameters: param (screen_state=on)
+03-10 13:58:59.717   980  1023 I audio_hw_primary_odm: odm_adev_set_parameters: enter with key(screen_state=on)
+03-10 13:58:59.717   980  1023 V audio_hw_primary: device-adev_set_parameters: exit (screen_state=on)
+03-10 13:58:59.717   980   980 I Audio_a2dpsink_hw: adev_set_parameters: kevpairs=[screen_state=on]
+03-10 13:58:59.717  4833  4833 I VRI[InputMethod]@da4d746: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.718  1008  1008 D Sensors : SContext Data Injection return 8
+03-10 13:58:59.719  1109  1207 I VSyncReactor: Current= 120, Period= 60, hwcPeriod= 60
+03-10 13:58:59.720  2012  2089 I VRI[ShellDropTarget]@af71e12: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.720  2012  2125 D StackScroller: onDisplayChanged for predraw skip to 2
+03-10 13:58:59.720  1449  2160 D WifiDisplayAdapter: isFitToActiveDisplayLocked : false
+03-10 13:58:59.721 21217 21217 I VRI[MainActivity]@a0d6e4d: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.722  2012  2012 D DisplayLifecycle: updateDisplay id = 0
+03-10 13:58:59.723  2012  2012 I VRI[LockscreenShortcutBlur]@c8176d4: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.724  2012  2012 I VRI[NavigationBar0]@f2b9e1f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.724  2012  2012 I VRI[EdgeBackGestureHandler0]@578cf07: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.724  2012  2012 I VRI[NotificationShade]@d35dc63: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.724  2012  2012 I VRI[StatusBar]@5df0724: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.724  2012  2012 I VRI[Bouncer]@eda095f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.724  2012  2012 I VRI[SecondaryHomeHandle0]@cde27f5: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.724  2012  2012 I VRI[KeyguardBiometricToastView]@efd4e40: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.725  1449  1557 D RefreshRateModeManager: updateDefaultDisplayToken: android.os.BinderProxy@fab0535, isChanged: false
+03-10 13:58:59.726 27956 27956 E ThemeUtils: View class com.airbnb.lottie.LottieAnimationView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+03-10 13:58:59.733 27956 27956 E ThemeUtils: View class com.airbnb.lottie.LottieAnimationView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+03-10 13:58:59.733  1109  2564 I SurfaceFlinger: id=69675 createSurf, flag=84004, WindowToken{aa195cd type=2006 android.os.BinderProxy@9dfef64}#69675
+03-10 13:58:59.735  1109  1109 I SurfaceFlinger: [WindowToken{aa195cd type=2006 android.os.BinderProxy@9dfef64}#69675] attach to parent LayerHierarchy{RequestedLayerState{Leaf:18:23#30 parentId=29} 3 children}
+03-10 13:58:59.736  1449  2725 D InputTransport: Input channel constructed: '9f9d993', fd=1221
+03-10 13:58:59.736  1449  2725 D InputTransport: Input channel constructed: '9f9d993', fd=1229
+03-10 13:58:59.736  1449  2725 D InputTransport: Input channel constructed: '9f9d993', fd=1274
+03-10 13:58:59.736  1109  2564 I SurfaceFlinger: id=69676 createSurf, flag=84004, 9f9d993 GameBooster ShortcutBar Helper#69676
+03-10 13:58:59.737 27956 27956 E ThemeUtils: View class com.airbnb.lottie.LottieAnimationView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+03-10 13:58:59.738  1449  2725 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+03-10 13:58:59.738  1449  2725 D InputTransport: Input channel destroyed: '9f9d993', fd=1274
+03-10 13:58:59.740 21503 21503 I InsetsController: onStateChanged: host=GameBooster ShortcutBar Helper, from=android.view.ViewRootImpl.setView:1999, state=InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2400), mDisplayCutout=DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=108, center=Point(108, 108)}, RoundedCorner{position=TopRight, radius=108, center=Point(972, 108)}, RoundedCorner{position=BottomRight, radius=108, center=Point(972, 2292)}, RoundedCorner{position=BottomLeft, radius=108, center=Point(108, 2292)}]}  mRoundedCornerFrame=Rect(0, 0 - 0, 0), mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(948, 0 - 1080, 80) rotation=0}, mDisplayShape=DisplayShape{ spec=-311912193 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}, mSources= { InsetsSource: {ab780005 mType=mandatorySystemGestures mFrame=[0,0][1080,116] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {27 mType=displayCutout mFrame=[0,0][1080,80] mVisible=true mFlags= mSideHint=TOP mBoundingRects=null}, InsetsSource: {7fd40001 mType=navigationBars mFrame=[0,2355][1080,2400] mVisible=false mFlags=SUPPRESS_SCRIM mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40004 mType=systemGestures mFrame=[0,0][90,2400] mVisible=true mFlags= mSideHint=LEFT mBoundingRects=null}, InsetsSource: {7fd40005 mType=mandatorySystemGestures mFrame=[0,2304][1080,2400] mVisible=true mFlags= mSideHint=BOTTOM mBoundingRects=null}, InsetsSource: {7fd40006 mType=tappableElement mFrame=[0,0][0,0] mVisible=true mFlags= mSideHint=NONE mBoundingRects=null}, InsetsSource: {7fd40024 mType=systemGestures mFrame=[990,0][1080,2400] mVisible=true mFlags= mSideHint=RIGHT mBoundingRects=null} }
+03-10 13:58:59.740 21503 21503 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: synced displayState. AttachInfo displayState=2
+03-10 13:58:59.740 21503 21503 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: setView = android.view.View@dd7514 IsHRR=false TM=true
+03-10 13:58:59.740 21503 21503 I GameTools: ShortcutBarPresenter: onApplyWindowInsets | displayCutout:DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(510, 0 - 570, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={3.0} cutoutSpec={M 0,0 H -10 V 26.66666666666667 H 10 V 0 H 0 Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+03-10 13:58:59.742  1449  4123 V WindowManager: Relayout Window{9f9d993 u0 GameBooster ShortcutBar Helper}: viewVisibility=0 req=1080x2400 ty=2006 d0
+03-10 13:58:59.743  1109  1142 I SurfaceFlinger: id=69677 createSurf, flag=44004, GameBooster ShortcutBar Helper$_21503#69677
+03-10 13:58:59.744 27956 27956 E ThemeUtils: View class com.airbnb.lottie.LottieAnimationView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+03-10 13:58:59.744  1449  4123 D WindowManager: makeSurface duration=2 name=GameBooster ShortcutBar Helper$_21503
+03-10 13:58:59.745 27956 27956 E ThemeUtils: View class com.airbnb.lottie.LottieAnimationView is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).
+03-10 13:58:59.747 21727 21727 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+03-10 13:58:59.747 27956 31352 D HWUI    : HWUI - treat SMPTE_170M as sRGB
+03-10 13:58:59.747  1449  4123 V WindowManager: Relayout hash=9f9d993, pid=21503, syncId=-1: mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=SYSTEM_OVERLAY fmt=TRANSLUCENT sysuil=true
+03-10 13:58:59.747  1449  4123 V WindowManager:   fl=1000338
+03-10 13:58:59.747  1449  4123 V WindowManager:   pfl=10000000
+03-10 13:58:59.747  1449  4123 V WindowManager:   bhv=1
+03-10 13:58:59.747  1449  4123 V WindowManager:   fitTypes=2
+03-10 13:58:59.747  1449  4123 V WindowManager:   frameRateBoostOnTouch=true
+03-10 13:58:59.747  1449  4123 V WindowManager:   dvrrWindowFrameRateHint=true naviIconColor=0
+03-10 13:58:59.747  1449  4123 V WindowManager:   sfl=20000}
+03-10 13:58:59.748  1449  1474 D CoreBackPreview: Window{9f9d993 u0 GameBooster ShortcutBar Helper}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d3ec1c9, mPriority=0, mIsAnimationCallback=false}
+03-10 13:58:59.749 21503 21503 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[GameBooster ShortcutBar Helper]@eb7d08d mNativeObject= 0xb400007a7797bbf0 sc.mNativeObject= 0xb4000079a795b7d0 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 android.view.Choreographer$CallbackRecord.run:1760 android.view.Choreographer.doCallbacks:1216 android.view.Choreographer.doFrame:1142 android.view.Choreographer$FrameDisplayEventReceiver.run:1707 
+03-10 13:58:59.749 21503 21503 I BLASTBufferQueue_Java: update, w= 1080 h= 2400 mName = VRI[GameBooster ShortcutBar Helper]@eb7d08d mNativeObject= 0xb400007a7797bbf0 sc.mNativeObject= 0xb4000079a795b7d0 format= -3 caller= android.graphics.BLASTBufferQueue.<init>:88 android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 
+03-10 13:58:59.749 21503 21503 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: Relayout returned: old=(0,0,1080,2400) new=(0,0,1080,2400) relayoutAsync=false req=(1080,2400)0 dur=6 res=0x3 s={true 0xb4000078979684b0} ch=true seqId=0
+03-10 13:58:59.750 21503 21636 I LiveIconUtil: getLiveIcon was called in ClockPackage
+03-10 13:58:59.753 21503 21503 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: performConfigurationChange setNightDimText nightDimLevel=0
+03-10 13:58:59.755  1449  4123 D CoreBackPreview: Window{3dbfca5 u0 com.google.android.gms}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9d7c6fc, mPriority=0, mIsAnimationCallback=false}
+03-10 13:58:59.757  1449  2725 V WindowManager: Relayout Window{3dbfca5 u0 com.google.android.gms}: viewVisibility=0 req=1080x288 ty=1000 d0
+03-10 13:58:59.757 21503 21636 I LiveIconUtil: getLiveIcon res = com.sec.android.app.clockpackage
+03-10 13:58:59.757  1109  2564 I SurfaceFlinger: id=69678 createSurf, flag=44004, $_27956#69678
+03-10 13:58:59.759  1449  2725 D WindowManager: makeSurface duration=2 name=$_27956
+03-10 13:58:59.760 21503 21503 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: Creating new active sync group VRI[GameBooster ShortcutBar Helper]@eb7d08d#9
+03-10 13:58:59.761  1109  1109 I SurfaceFlinger: Layer [WindowToken{aa195cd type=2006 android.os.BinderProxy@9dfef64}#69675] hidden!! flag(0)
+03-10 13:58:59.761  1109  1109 I SurfaceFlinger: Layer [9f9d993 GameBooster ShortcutBar Helper#69676] hidden!! flag(0)
+03-10 13:58:59.761  1109  1109 I SurfaceFlinger: [9f9d993 GameBooster ShortcutBar Helper#69676] attach to parent LayerHierarchy{RequestedLayerState{WindowToken{aa195cd type=2006 android.os.BinderProxy@9dfef64}#69675 parentId=30 z=2} 1 children}
+03-10 13:58:59.761  1109  1109 I SurfaceFlinger: [GameBooster ShortcutBar Helper$_21503#69677] attach to parent LayerHierarchy{RequestedLayerState{9f9d993 GameBooster ShortcutBar Helper#69676 parentId=69675} 1 children}
+03-10 13:58:59.761  1109  1109 I SurfaceFlinger: [$_27956#69678] attach to parent LayerHierarchy{RequestedLayerState{3dbfca5 com.google.android.gms#69674 parentId=69655 z=2} 1 children}
+03-10 13:58:59.761 21503 21806 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: mWNT: t=0xb4000079879b2f10 mBlastBufferQueue=0xb400007a7797bbf0 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$11.onFrameDraw:15016 android.view.ThreadedRenderer$1.onFrameDraw:761 <bottom of call stack> 
+03-10 13:58:59.762 21503 21806 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: Setting up sync and frameCommitCallback
+03-10 13:58:59.769 21503 21636 I LiveIconUtil: stdIconSize : 144 , targetIconSize : 144
+03-10 13:58:59.770  1449  2725 V WindowManager: Relayout hash=3dbfca5, pid=27956, syncId=-1: mAttrs={(0,0)(fillx288) gr=TOP LEFT CENTER sim={adjust=pan} ty=APPLICATION_PANEL fmt=TRANSLUCENT
+03-10 13:58:59.770  1449  2725 V WindowManager:   fl=1000008
+03-10 13:58:59.770  1449  2725 V WindowManager:   pfl=40000000
+03-10 13:58:59.770  1449  2725 V WindowManager:   bhv=1
+03-10 13:58:59.770  1449  2725 V WindowManager:   fitTypes=207
+03-10 13:58:59.770  1449  2725 V WindowManager:   frameRateBoostOnTouch=true
+03-10 13:58:59.770  1449  2725 V WindowManager:   dvrrWindowFrameRateHint=true naviIconColor=0}
+03-10 13:58:59.772 21503 21790 I BLASTBufferQueue: [VRI[GameBooster ShortcutBar Helper]@eb7d08d#3](f:0,a:0,s:0) onFrameAvailable the first frame is available
+03-10 13:58:59.772 21503 21790 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+03-10 13:58:59.773  1109  2564 I SurfaceFlinger: [GameBooster ShortcutBar Helper$_21503#69677] setTransactionState with the first frame. bufferData(ID: 92354681765900, frameNumber: 1)
+03-10 13:58:59.777 21727 21867 I [SAUI]  : PushUtil ::old=0, new=1773147539777
+03-10 13:58:59.781 27956 27956 I BLASTBufferQueue_Java: new BLASTBufferQueue, mName= VRI[]@d8d43a mNativeObject= 0xb400007a77994290 sc.mNativeObject= 0xb4000079a7969ed0 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 android.view.Choreographer$CallbackRecord.run:1760 android.view.Choreographer.doCallbacks:1216 android.view.Choreographer.doFrame:1142 android.view.Choreographer$FrameDisplayEventReceiver.run:1707 
+03-10 13:58:59.781 27956 27956 I BLASTBufferQueue_Java: update, w= 1080 h= 288 mName = VRI[]@d8d43a mNativeObject= 0xb400007a77994290 sc.mNativeObject= 0xb4000079a7969ed0 format= -3 caller= android.graphics.BLASTBufferQueue.<init>:88 android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 
+03-10 13:58:59.781 27956 27956 I VRI[]@d8d43a: Relayout returned: old=(0,80,1080,368) new=(0,80,1080,368) relayoutAsync=false req=(1080,288)0 dur=24 res=0x3 s={true 0xb4000078979ec490} ch=true seqId=0
+03-10 13:58:59.782 27956 27956 I VRI[]@d8d43a: performConfigurationChange setNightDimText nightDimLevel=0
+03-10 13:58:59.783 27956 27956 D VRI[]@d8d43a: mThreadedRenderer.initialize() mSurface={isValid=true 0xb4000078979ec490} hwInitialized=true
+03-10 13:58:59.784 27956 27956 D VRI[]@d8d43a: reportNextDraw android.view.ViewRootImpl.performTraversals:5193 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 android.view.Choreographer$CallbackRecord.run:1760 
+03-10 13:58:59.784 27956 27956 D VRI[]@d8d43a: Setup new sync=wmsSync-VRI[]@d8d43a#6
+03-10 13:58:59.785 27956 27956 I VRI[]@d8d43a: Creating new active sync group VRI[]@d8d43a#7
+03-10 13:58:59.787  1449  2725 D WindowManager: finishDrawingWindow: Window{9f9d993 u0 GameBooster ShortcutBar Helper} mDrawState=DRAW_PENDING seqId=0
+03-10 13:58:59.788  1449  1558 V WindowManager: performShowLocked: mDrawState=HAS_DRAWN in Window{9f9d993 u0 GameBooster ShortcutBar Helper}
+03-10 13:58:59.790 21503 21503 I GameTools: HoneyPlayContext: onDisplayChanged: 0
+03-10 13:58:59.790 21503 21503 I GameTools: HoneyPlayContext: DEFAULT_DISPLAY changed
+03-10 13:58:59.790 21503 21503 I GameTools: HoneyPlayContext: DisplayInfo(width=1080, height=2400, rotation=0, density=3.0, densityDPI=480, dpRes=(360, 800))
+03-10 13:58:59.790 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.790 21503 21503 I GameTools: HoneyPlayContext: onDisplayChanged: 0
+03-10 13:58:59.790 21503 21503 I GameTools: HoneyPlayContext: DEFAULT_DISPLAY changed
+03-10 13:58:59.790 21503 21503 I GameTools: HoneyPlayContext: DisplayInfo(width=1080, height=2400, rotation=0, density=3.0, densityDPI=480, dpRes=(360, 800))
+03-10 13:58:59.790 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.790 21503 21503 I GameTools: FloatingPresenterModel: handleShowOnBoardingPerformanceSettingDialog: false
+03-10 13:58:59.791 21503 21503 I GameTools: ShortcutBarPresenter: updateMenuLayout
+03-10 13:58:59.791 21503 21503 I BLASTBufferQueue_Java: update, w= 900 h= 534 mName = VRI[GameBooster ShortcutBar]@dbd0a01 mNativeObject= 0xb400007a779725f0 sc.mNativeObject= 0xb4000079a795bd10 format= -3 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3386 android.view.ViewRootImpl.relayoutWindow:11361 android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751 
+03-10 13:58:59.792  1449  2725 V WindowManager: Relayout Window{3c63fe0 u0 GameBooster ShortcutBar}: viewVisibility=0 req=900x534 ty=2431 d0
+03-10 13:58:59.792 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: Relayout returned: old=(0,169,900,703) new=(0,169,900,703) relayoutAsync=true req=(900,534)0 dur=0 res=0x0 s={true 0xb40000789796a6c0} ch=false seqId=0
+03-10 13:58:59.792 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: registerCallbackForPendingTransactions
+03-10 13:58:59.793  1449  2725 V WindowManager: Relayout hash=3c63fe0, pid=0, syncId=-1: mAttrs={(0,169)(wrapxwrap) gr=TOP START CENTER sim={adjust=pan} layoutInDisplayCutoutMode=always ty=GAME_TOOL_OVERLAY fmt=TRANSLUCENT
+03-10 13:58:59.793  1449  2725 V WindowManager:   fl=1000328
+03-10 13:58:59.793  1449  2725 V WindowManager:   pfl=10000000
+03-10 13:58:59.793  1449  2725 V WindowManager:   bhv=1
+03-10 13:58:59.793  1449  2725 V WindowManager:   fitIgnoreVis
+03-10 13:58:59.793  1449  2725 V WindowManager:   frameRateBoostOnTouch=true
+03-10 13:58:59.793  1449  2725 V WindowManager:   dvrrWindowFrameRateHint=true naviIconColor=0
+03-10 13:58:59.793  1449  2725 V WindowManager:   sfl=80020000}
+03-10 13:58:59.797 21503 21805 I VRI[GameBooster ShortcutBar]@dbd0a01: mWNT: t=0xb4000079879b3ed0 mBlastBufferQueue=0xb400007a779725f0 fn= 4 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$9.onFrameDraw:6276 android.view.ViewRootImpl$3.onFrameDraw:2440 android.view.ThreadedRenderer$1.onFrameDraw:761 
+03-10 13:58:59.803 27956 27956 D VRI[]@d8d43a: registerCallbacksForSync syncBuffer=false
+03-10 13:58:59.807 27956 31411 D VRI[]@d8d43a: Received frameDrawingCallback syncResult=0 frameNum=1.
+03-10 13:58:59.807 27956 31411 I VRI[]@d8d43a: mWNT: t=0xb4000079879ec5d0 mBlastBufferQueue=0xb400007a77994290 fn= 1 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$11.onFrameDraw:15016 android.view.ThreadedRenderer$1.onFrameDraw:761 <bottom of call stack> 
+03-10 13:58:59.807 27956 31411 I VRI[]@d8d43a: Setting up sync and frameCommitCallback
+03-10 13:58:59.811  1109  1109 I SurfaceFlinger: Layer [GameBooster ShortcutBar Helper$_21503#69677] hidden!! flag(0)
+03-10 13:58:59.813  1109  1109 I LayerHistory: GameBooster ShortcutBar Helper$_21503#69677 Max (can't resolve refresh rate)
+03-10 13:58:59.813  1109  1109 I LayerHistory: GameBooster ShortcutBar$_21503#69672 Max (can't resolve refresh rate)
+03-10 13:58:59.813  1109  1109 I LayerHistory: SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0(BLAST)#69661 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.813  1109  1109 I LayerHistory: Background for SurfaceView[com.supercell.clashroyale/com.supercell.titan.GameApp]@0#69662 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.813  1109  1109 I LayerHistory: com.supercell.clashroyale/com.supercell.titan.GameApp$_21428#69656 voted ExplicitExact (60.00 Hz)
+03-10 13:58:59.813  1109  1109 I SurfaceFlinger: Weight ignores GameBooster ShortcutBar$_21503#69672 (type=Max, weight=0.19, seamlessness=Default) 0.00 Hz's 96.00 Hz
+03-10 13:58:59.813  1109  1109 I SurfaceFlinger: Weight ignores GameBooster ShortcutBar$_21503#69672 (type=Max, weight=0.19, seamlessness=Default) 0.00 Hz's 120.00 Hz
+03-10 13:58:59.813  1109  1109 I SurfaceFlinger: scored - choose 120.00 Hz
+03-10 13:58:59.813  1109  1109 I HWComposer: [4633128672291735937] ActiveConfigToHWC, ID : 0
+03-10 13:58:59.814   987 15506 I display : Set Affinity config for fps(120) : 0, cpuIDs : 255
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 0
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 1
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 2
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 3
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 4
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 5
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 6
+03-10 13:58:59.814   987 15506 I display : Set Affinity CPU ID : 7
+03-10 13:58:59.814   987 15506 I display : Set affinity HWC : 987
+03-10 13:58:59.814   987 15506 I display : CPU set : Cluster(0), min_clock(0)
+03-10 13:58:59.814   987 15506 I display : CPU set : Cluster(1), min_clock(0)
+03-10 13:58:59.814   987 15506 I display : CPU set : Cluster(2), min_clock(0)
+03-10 13:58:59.816  2898  2898 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.telemetry.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+03-10 13:58:59.818 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.818 21503 21636 I AppIconSolution: load= live icon for com.sec.android.app.clockpackage, from overlay = true
+03-10 13:58:59.818 27956 21894 I GamesModuleInfoProvider: (REDACTED) Retrieved module info: %s
+03-10 13:58:59.819  1109  1109 D SurfaceFlinger: Display 4633128672291735937 HWC layers:
+03-10 13:58:59.819  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676e7ad0 | 0002 | RGBA_8888    |    0.0    0.0  720.0 1600.0 |    0    0 1080 2400 | SurfaceView[com.supercell.clashroyal[...]ercell.titan.GameApp]@0(BLAST)#69661 (108)
+03-10 13:58:59.819  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f676f8d90 | 0001 | RGBA_8888    |    0.0    0.0  900.0  534.0 |    0  169  900  703 | GameBooster ShortcutBar$_21503#69672 (4)
+03-10 13:58:59.819  1109  1109 D SurfaceFlinger:        DEVICE |   0xb400006f67674490 | 0001 | RGBA_8888    |    0.0    0.0 1080.0 2400.0 |    0    0 1080 2400 | GameBooster ShortcutBar Helper$_21503#69677 (1)
+03-10 13:58:59.819  1109  1109 D SurfaceFlinger: 
+03-10 13:58:59.825 27956 31352 I BLASTBufferQueue: [VRI[]@d8d43a#2](f:0,a:0,s:0) onFrameAvailable the first frame is available
+03-10 13:58:59.826  1109  1142 I SurfaceFlinger: [$_27956#69678] setTransactionState with the first frame. bufferData(ID: 120070105726985, frameNumber: 1)
+03-10 13:58:59.827   987  1066 I display : doDisplayConfigPostProcess needSetActiveConfig is true - mDesiredConfig: 0
+03-10 13:58:59.827   987  1066 I display : setActiveConfig(config=0)
+03-10 13:58:59.827   987  1066 I display : next config(0): width=1080 height=2400 period=8333333 Xdpi=422030 Ydpi=423333 groupId=0
+03-10 13:58:59.827   987  1066 I display : Current VRR MODE is 1
+03-10 13:58:59.827  1109  1207 I VSyncReactor: Current= 60, Period= 120, hwcPeriod= 60
+03-10 13:58:59.827 27956 31352 I VRI[]@d8d43a: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true
+03-10 13:58:59.828 27956 31352 D HWUI    : CFMS:: SetUp Pid : 27956    Tid : 31352
+03-10 13:58:59.828 27956 27956 D VRI[]@d8d43a: reportDrawFinished seqId=0
+03-10 13:58:59.829 27956 27956 I VRI[]@d8d43a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.829  1449  4810 D WindowManager: finishDrawingWindow: Window{3dbfca5 u0 com.google.android.gms} mDrawState=DRAW_PENDING seqId=0
+03-10 13:58:59.829 27956 27956 I VRI[]@d8d43a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.831 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.836  1449  1557 D LocalDisplayAdapter: updateActiveModeLocked for d=4633128672291735937, mActiveModeId=1, mActiveSfDisplayMode=DisplayMode{id=0, width=1080, height=2400, xDpi=422.03, yDpi=423.333, peakRefreshRate=120.00001, vsyncRate=120.00001, appVsyncOffsetNanos=0, presentationDeadlineNanos=9333333, supportedHdrTypes=[2, 3, 4], group=0}
+03-10 13:58:59.836  1449  1557 I DisplayDeviceRepository: Display device changed render timings: "├ëcran int├®gr├®", renderFrameRate=120.00001, presentationDeadlineNanos=9333333, appVsyncOffsetNanos=0
+03-10 13:58:59.838  1093  2787 D AudioFlinger: setParameters: filtered dev setParameters keyvalue screen_state=on
+03-10 13:58:59.838   980  1023 D audio_hw_primary: device-adev_set_parameters: enter
+03-10 13:58:59.838   980  1023 I audio_hw_primary: device-adev_set_parameters: Screen State = on)
+03-10 13:58:59.838  1449  1591 D BrightnessThermalClamper: Thermal status observer already started
+03-10 13:58:59.838   980  1023 I audio_hw_proxy2: proxy-proxy_set_parameters: set Screen-state 1
+03-10 13:58:59.838   980  1023 D audio_hw_primary: device-adev_set_parameters: param (screen_state=on)
+03-10 13:58:59.838   980  1023 I audio_hw_primary_odm: odm_adev_set_parameters: enter with key(screen_state=on)
+03-10 13:58:59.838   980  1023 V audio_hw_primary: device-adev_set_parameters: exit (screen_state=on)
+03-10 13:58:59.839  1449  1449 D SGM:GameManager: onDisplayChanged. displyId: 0, state: 2
+03-10 13:58:59.839  2012  2012 D DisplayLifecycle: updateDisplay id = 0
+03-10 13:58:59.839  1449  1449 D MotionRecognitionService: [DisplayListener] getRefreshRate 120.00001
+03-10 13:58:59.839  1449  1449 D AODManagerService: requestReCalToTSP IsSingleTouchMode = falserequestedReCalToTSP = false / previousDisplayState = ON
+03-10 13:58:59.839  1449  1790 D SGM:FgCheckThread: onLooperPrepared(), msg: MSG_LCD_ON
+03-10 13:58:59.839   980   980 I Audio_a2dpsink_hw: adev_set_parameters: kevpairs=[screen_state=on]
+03-10 13:58:59.839  1449  3145 D LiftUpHandler: [LTW] Stopped already.
+03-10 13:58:59.839  1449  1810 D MotionRecognitionService: Inject RefreshRate: 120
+03-10 13:58:59.840  1449  1810 D SensorService: setSContextDataLocked ints length 3 , byte length 8
+03-10 13:58:59.840  1449  1810 D SensorService: setSContextDataLocked 100048c1
+03-10 13:58:59.840  1008  1008 D Sensors : c1 48 00 10 78 00 00 00  
+03-10 13:58:59.840  1008  1008 E Sensors : inject_scontext_data: New ssp_data_injection_fd(44)
+03-10 13:58:59.841  2012  2125 D StackScroller: onDisplayChanged for predraw skip to 2
+03-10 13:58:59.841  2012  2089 I VRI[ShellDropTarget]@af71e12: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.841  1449  2458 D WifiDisplayAdapter: isFitToActiveDisplayLocked : false
+03-10 13:58:59.841  1449  1558 V WindowManager: performShowLocked: mDrawState=HAS_DRAWN in Window{3dbfca5 u0 com.google.android.gms}
+03-10 13:58:59.841 21217 21217 I VRI[MainActivity]@a0d6e4d: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.841  9441  9441 I VRI[OnBoardingActivity]@618a197: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[LockscreenShortcutBlur]@c8176d4: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[NavigationBar0]@f2b9e1f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[EdgeBackGestureHandler0]@578cf07: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[NotificationShade]@d35dc63: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[StatusBar]@5df0724: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[Bouncer]@eda095f: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[SecondaryHomeHandle0]@cde27f5: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.842  2012  2012 I VRI[KeyguardBiometricToastView]@efd4e40: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.843 21503 21503 I GameTools: HoneyPlayContext: onDisplayChanged: 0
+03-10 13:58:59.843 21503 21503 I GameTools: HoneyPlayContext: DEFAULT_DISPLAY changed
+03-10 13:58:59.843 21503 21503 I GameTools: HoneyPlayContext: DisplayInfo(width=1080, height=2400, rotation=0, density=3.0, densityDPI=480, dpRes=(360, 800))
+03-10 13:58:59.843 21503 21503 I VRI[GameBooster ShortcutBar]@dbd0a01: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.843 21503 21503 I VRI[GameBooster ShortcutBar Helper]@eb7d08d: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.843  1109  1207 I VSyncReactor: Current= 60, Period= 120, hwcPeriod= 120
+03-10 13:58:59.845  4833  4833 I VRI[InputMethod]@da4d746: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.847 13075 13075 I VRI[]@f56ad0a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.847  1008  1008 D Sensors : SContext Data Injection return 8
+03-10 13:58:59.851  2456 21123 I HoneySpace.RefreshRateSource: singleFrameMs 8
+03-10 13:58:59.851  2456  2456 I VRI[RecentsTransitionOverlay]@1f8394b: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.851  2456  2456 I VRI[RecentsActivity]@ca12f04: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.851  2456  2456 I VRI[LauncherActivity]@77cb3a7: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.851  2456 21123 I HoneySpace.Memory-Monitor: current state = 2, didTrim = false
+03-10 13:58:59.852 27956 27956 I VRI[]@d8d43a: onDisplayChanged oldDisplayState=2 newDisplayState=2
+03-10 13:58:59.855  2898  2898 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.libs.gmscorelogger.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+03-10 13:58:59.856  1449  1557 D RefreshRateModeManager: updateDefaultDisplayToken: android.os.BinderProxy@fab0535, isChanged: false
+03-10 13:58:59.858 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.875 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.876 21503 21636 E AppIconSolution: Using cached contents available for com.binhthanh.oneui.onyx.appiconpack
+03-10 13:58:59.879  1109  1109 I SurfaceFlinger: Layer [$_27956#69678] hidden!! flag(0)
